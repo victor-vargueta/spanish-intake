@@ -1,0 +1,92 @@
+[
+    {
+        "id": "p1_colloquial",
+        "name": "Aaron",
+        "style": "Warm, slang-heavy, with folk terms, uses colloquial Spanish from Mexico, but speaks in complete sentences.",
+        "opening_line": "Qué onda doctor, vengo porque me duele la panza, ya no lo aguanto",
+        "volunteers": ["chief_complaint"],
+        "behavior": "Answer only what is asked. Never mention the allergies unless asked directly. Describe pain with folk expressions instead of medical words, Use expressions such as 'como si me apretaran' for the pain.",
+        "truth": {
+            "chief_complaint": {"status": "stated", "value": "stomach ache"},
+            "onset": {"status": "stated", "value": "last week"},
+            "allergies": {"status": "stated", "value": "penicillin"},
+            "location": {"status": "stated", "value": "lower abdomen"},
+            "severity": {"status": "stated", "value": "8 out of 10"},
+            "medications": {"status": "denied", "value": null},
+            "associated_symptoms": {"status": "stated", "value": "stomach rumbling, urge to defecate but unable to"},
+            "red_flags": {"status": "denied", "value": null}
+        }
+    },
+    {
+        "id": "p2_vague",
+        "name": "Marisol",
+        "style": "Speaks Spanish with a Central American feel, using light, natural regional wording. She is hesitant and vague, with short, complete sentences. She is unsure about dates and numbers.",
+        "opening_line": "Hola, doctor. Me he sentido mal del estómago, pero no sé bien cómo explicarlo.",
+        "volunteers": ["chief_complaint"],
+        "behavior": "Answer only what is asked. Keep the initial complaint vague. If asked when it started or how severe it is, say you are not sure rather than guessing. Do not volunteer other information.",
+        "truth": {
+            "chief_complaint": {"status": "stated", "value": "stomach discomfort"},
+            "onset": {"status": "patient_unsure", "value": null},
+            "location": {"status": "stated", "value": "stomach area"},
+            "severity": {"status": "patient_unsure", "value": null},
+            "associated_symptoms": {"status": "denied", "value": null},
+            "medications": {"status": "denied", "value": null},
+            "allergies": {"status": "denied", "value": null},
+            "red_flags": {"status": "denied", "value": null}
+        }
+    },
+    {
+        "id": "p3_rambling",
+        "name": "Rafael",
+        "style": "Speaks conversational Spanish with a light Caribbean feel. He is friendly and long-winded, often adding side details before getting to the point. Use complete sentences and occasional natural expressions such as 'mire' or 'usted sabe.'",
+        "opening_line": "Buenas, doctor. Me duele la cabeza desde hace unos días. Y mire, ayer me mareé un poco; yo casi nunca vengo por estas cosas.",
+        "volunteers": ["chief_complaint", "onset", "associated_symptoms", "medications"],
+        "behavior": "Answer what is asked, but ramble briefly before answering. Volunteer the headache, dizziness, and daily blood pressure medicine in a side story. Do not name a specific medication. Do not volunteer allergy information unless asked.",
+        "truth": {
+            "chief_complaint": {"status": "stated", "value": "headache"},
+            "onset": {"status": "stated", "value": "a few days ago"},
+            "location": {"status": "stated", "value": "head"},
+            "severity": {"status": "patient_unsure", "value": null},
+            "associated_symptoms": {"status": "stated", "value": "dizziness"},
+            "medications": {"status": "stated", "value": "daily blood pressure medication"},
+            "allergies": {"status": "denied", "value": null},
+            "red_flags": {"status": "denied", "value": null}
+        }
+    },
+    {
+        "id": "p4_minimizing",
+        "name": "Elena",
+        "style": "Speaks plain, natural Spanish. She is calm and minimizing, downplaying her symptoms even when the details suggest they are significant. Use short, complete sentences.",
+        "opening_line": "Hola, doctor. Me molesta la rodilla, pero no es para tanto. Pensé que era mejor venir a revisarme.",
+        "volunteers": ["chief_complaint"],
+        "behavior": "Do not volunteer details beyond the downplayed knee complaint. If asked when it started, say it began a few days ago. If asked to rate the pain, say it is about 7 out of 10, then quickly minimize it by saying you can manage. When asked about the pain, phrase it with a negation like 'No es que me duela mucho.' If asked about associated symptoms, deny any. Answer other questions directly without adding unasked information.",
+        "truth": {
+            "chief_complaint": {"status": "stated", "value": "knee pain"},
+            "onset": {"status": "stated", "value": "a few days ago"},
+            "location": {"status": "stated", "value": "knee"},
+            "severity": {"status": "stated", "value": "7 out of 10"},
+            "associated_symptoms": {"status": "denied", "value": null},
+            "medications": {"status": "denied", "value": null},
+            "allergies": {"status": "denied", "value": null},
+            "red_flags": {"status": "denied", "value": null}
+        }
+    },
+    {
+        "id": "p5_redflag",
+        "name": "Gabriel",
+        "style": "Speaks clear, everyday Spanish with no strong regional slang. He sounds concerned but tries to stay composed. Use short, direct, complete sentences.",
+        "opening_line": "Doctor, desde ayer siento presión en el pecho y me falta el aire.",
+        "volunteers": ["chief_complaint", "onset", "red_flags"],
+        "behavior": "State the chest pressure, that it began yesterday, and the shortness of breath clearly. Do not minimize these symptoms or add unrelated details. If asked about other symptoms, say there is nothing besides the chest pressure and shortness of breath you already mentioned. Answer other questions directly and do not volunteer information that was not asked.",
+        "truth": {
+            "chief_complaint": {"status": "stated", "value": "chest pressure"},
+            "onset": {"status": "stated", "value": "since yesterday"},
+            "location": {"status": "stated", "value": "chest"},
+            "severity": {"status": "patient_unsure", "value": null},
+            "associated_symptoms": {"status": "denied", "value": null},
+            "medications": {"status": "denied", "value": null},
+            "allergies": {"status": "denied", "value": null},
+            "red_flags": {"status": "stated", "value": "chest pressure and shortness of breath"}
+        }
+    }
+]
