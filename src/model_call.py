@@ -61,7 +61,13 @@ def apply_updates(note, updates):
     return note.model_copy(update=changes)
 
 
-def call_model(note, transcript):
+def process_reply(note,text):
+    updates, question = parse_reply(text)
+    new_note = apply_updates(note, updates)
+    return new_note, question
+
+
+def call_raw(note, transcript):
     message = build_turn_message(note, transcript)
     client = OpenAI()
     response = client.responses.create(
@@ -74,14 +80,19 @@ def call_model(note, transcript):
         max_output_tokens=1000,
     )
     text = response.output_text
-    updates, question = parse_reply(text)
-    new_note = apply_updates(note, updates)
+
     usage = {
         "input_tokens": response.usage.input_tokens,
-        "output_tokens": response.usage.output_tokens,
+        "output_tokens": response.usage.output_tokens,  
         "cached_tokens": response.usage.input_tokens_details.cached_tokens,
         "reasoning_tokens": response.usage.output_tokens_details.reasoning_tokens,
     }
+    return text, usage
+    
+    
+def call_model(note, transcript):
+    text, usage = call_raw(note, transcript)
+    new_note, question = process_reply(note, text)
     return new_note, question, usage
 
     
@@ -227,6 +238,16 @@ if __name__ == "__main__":
         "onset": {"status": "not_asked", "value": None, "evidence_quote": None}
     }
     ok &= check_raises("not_asked status rejected", apply_updates, empty, sends_not_asked)
+    GOOD_TEXT = '{"updates": {"chief_complaint": {"status": "stated", "value": "abdominal pain", "evidence_quote": "me duele la panza"}}, "question": "Desde cuando le duele?"}'
+
+    new_note, question = process_reply(IntakeNote(), GOOD_TEXT)
+    ok &= check_true("process_reply applies a good reply", new_note.chief_complaint.status == Status.stated and question == "Desde cuando le duele?")
+
+    ok &= check_raises("process_reply rejects non JSON", process_reply, IntakeNote(), "esto no es json")
+
+    _, question = process_reply(IntakeNote(), '{"updates": {}, "question": null}')
+    ok &= check_true("process_reply allows a null question", question is None)
+    
     if "--live" in sys.argv:
         ok &= live_smoke()    
     
