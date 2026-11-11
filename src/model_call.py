@@ -8,10 +8,12 @@ import os
 from interview import build_turn_message
 import sys
 from prompts import SYSTEM_PROMPT
-
+import tempfile
 
 load_dotenv()
 
+USAGE_KEYS = ("input_tokens", "output_tokens", "cached_tokens", "reasoning_tokens")
+RETRY_LOG_PATH = os.path.join(os.path.dirname(__file__), "..", "runs", "retries.jsonl")
 
 class ReplyError(Exception):
     pass
@@ -94,6 +96,20 @@ def call_model(note, transcript):
     text, usage = call_raw(note, transcript)
     new_note, question = process_reply(note, text)
     return new_note, question, usage
+
+
+def empty_usage():
+    return {key: 0 for key in USAGE_KEYS}
+
+
+def add_usage(total, usage):
+    return {key: total[key] + usage[key] for key in USAGE_KEYS}
+
+
+def log_retry(path, attempt, error, text):
+    record = {"attempt": attempt, "error": str(error), "reply_start": text[:200]}
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
     
 def check_true(label, condition):
@@ -247,6 +263,25 @@ if __name__ == "__main__":
 
     _, question = process_reply(IntakeNote(), '{"updates": {}, "question": null}')
     ok &= check_true("process_reply allows a null question", question is None)
+    
+    ok &= check_true("empty_usage has four keys at 0", empty_usage() == {"input_tokens": 0, "output_tokens": 0, "cached_tokens": 0, "reasoning_tokens": 0})
+
+    first_usage = {"input_tokens": 100, "output_tokens": 10, "cached_tokens": 0, "reasoning_tokens": 0}
+    second_usage = {"input_tokens": 50, "output_tokens": 5, "cached_tokens": 20, "reasoning_tokens": 0}
+    summed = add_usage(first_usage, second_usage)
+    ok &= check_true("add_usage sums every key", summed["input_tokens"] == 150 and summed["output_tokens"] == 15 and summed["cached_tokens"] == 20)
+    ok &= check_true("add_usage leaves its input unchanged", first_usage["input_tokens"] == 100)
+
+    with tempfile.TemporaryDirectory() as folder:
+        log_path = os.path.join(folder, "retries.jsonl")
+        log_retry(log_path, 1, ReplyError("bad json"), "x" * 500)
+        log_retry(log_path, 2, ReplyError("bad json again"), "y")
+        with open(log_path, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+        first_record = json.loads(lines[0])
+        ok &= check_true("log_retry writes one line per call", len(lines) == 2)
+        ok &= check_true("log_retry saves attempt and error", first_record["attempt"] == 1 and first_record["error"] == "bad json")
+        ok &= check_true("log_retry cuts the reply to 200 characters", len(first_record["reply_start"]) == 200)
     
     if "--live" in sys.argv:
         ok &= live_smoke()    
