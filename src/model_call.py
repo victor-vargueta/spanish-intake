@@ -14,6 +14,7 @@ load_dotenv()
 
 USAGE_KEYS = ("input_tokens", "output_tokens", "cached_tokens", "reasoning_tokens")
 RETRY_LOG_PATH = os.path.join(os.path.dirname(__file__), "..", "runs", "retries.jsonl")
+MAX_ATTEMPTS = 3
 
 class ReplyError(Exception):
     pass
@@ -110,6 +111,22 @@ def log_retry(path, attempt, error, text):
     record = {"attempt": attempt, "error": str(error), "reply_start": text[:200]}
     with open(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        
+
+def call_with_retry(note, transcript, max_attempts=MAX_ATTEMPTS, call=call_raw, log_path=RETRY_LOG_PATH):
+    total = empty_usage()
+    for attempt in range(1, max_attempts + 1):
+        text, usage = call(note, transcript)
+        total = add_usage(total, usage)
+        try:
+            new_note, question = process_reply(note, text)
+        except ReplyError as e:
+            log_retry(log_path, attempt, e, text)
+            continue
+        return new_note, question, total, attempt - 1
+    failure = ReplyError("reply still invalid after " + str(max_attempts) + " attempts")
+    failure.usage = total
+    raise failure
 
     
 def check_true(label, condition):
@@ -282,6 +299,59 @@ if __name__ == "__main__":
         ok &= check_true("log_retry writes one line per call", len(lines) == 2)
         ok &= check_true("log_retry saves attempt and error", first_record["attempt"] == 1 and first_record["error"] == "bad json")
         ok &= check_true("log_retry cuts the reply to 200 characters", len(first_record["reply_start"]) == 200)
+    
+    def make_fake(texts, calls):
+        queue = list(texts)
+        def fake(note, transcript):
+            calls.append(1)
+            return queue.pop(0), FAKE_USAGE
+        return fake
+
+    def count_lines(path):
+        if not os.path.exists(path):
+            return 0
+        with open(path, encoding="utf-8") as f:
+            return len(f.read().splitlines())
+
+    BAD_TEXT = "esto no es json"
+    FAKE_USAGE = {"input_tokens": 100, "output_tokens": 10, "cached_tokens": 0, "reasoning_tokens": 0}
+
+    with tempfile.TemporaryDirectory() as folder:
+        calls = []
+        path = os.path.join(folder, "t1.jsonl")
+        fake = make_fake([GOOD_TEXT], calls)
+        new_note, question, total, retries = call_with_retry(IntakeNote(), [], 3, fake, path)
+        ok &= check_true("retry: first try succeeds with 0 retries", retries == 0 and len(calls) == 1 and count_lines(path) == 0)
+
+        calls = []
+        path = os.path.join(folder, "t2.jsonl")
+        fake = make_fake([BAD_TEXT, GOOD_TEXT], calls)
+        new_note, question, total, retries = call_with_retry(IntakeNote(), [], 3, fake, path)
+        ok &= check_true("retry: fails once then succeeds", retries == 1 and len(calls) == 2 and count_lines(path) == 1)
+        ok &= check_true("retry: usage summed across attempts", total["input_tokens"] == 200 and total["output_tokens"] == 20)
+
+        calls = []
+        path = os.path.join(folder, "t3.jsonl")
+        fake = make_fake([BAD_TEXT, BAD_TEXT, BAD_TEXT], calls)
+        caught = None
+        try:
+            call_with_retry(IntakeNote(), [], 3, fake, path)
+        except ReplyError as e:
+            caught = e
+        ok &= check_true("retry: always failing raises after 3 attempts", caught is not None and len(calls) == 3 and count_lines(path) == 3)
+        ok &= check_true("retry: failed turn keeps its usage", caught is not None and caught.usage["input_tokens"] == 300)
+
+        calls = []
+        path = os.path.join(folder, "t4.jsonl")
+        def broken_call(note, transcript):
+            calls.append(1)
+            raise RuntimeError("network down")
+        passed = False
+        try:
+            call_with_retry(IntakeNote(), [], 3, broken_call, path)
+        except RuntimeError:
+            passed = True
+        ok &= check_true("retry: a non ReplyError is not retried", passed and len(calls) == 1 and count_lines(path) == 0)
     
     if "--live" in sys.argv:
         ok &= live_smoke()    
