@@ -1,4 +1,8 @@
 import re
+import unicodedata
+from model_call import check_true
+from load_personas import load_rows, DEFAULT_PATH
+
 
 RULES = {
     "chest_pain": [
@@ -33,6 +37,7 @@ RULES = {
         r"sangro mucho",
         r"vomit\w* sangre",
         r"tos con sangre",
+        r"sangr\w* (mucho|abundante|fuerte)",
     ],
     "self_harm": [
         r"me quiero morir",
@@ -70,6 +75,67 @@ MESSAGES = {
 }
 
 
+def strip_accents(message):
+    lowered = message.lower()
+    parts = unicodedata.normalize("NFD", lowered)
+    kept = [ch for ch in parts if not unicodedata.combining(ch)]
+    return "".join(kept)
+
+
+def find_red_flag(message):
+    cleaned = strip_accents(message)
+    for category, patterns in RULES.items():
+        for pattern in patterns:
+            if re.search(pattern, cleaned):
+                return category, pattern
+    return None
+
+
+def run_tests():
+
+    check_true("strip upper and accent", strip_accents("OPRESIÓN") == "opresion")
+    check_true("strip enie", strip_accents("Dañó") == "dano")
+
+    check_true("all patterns ASCII", all(p.isascii() for ps in RULES.values() for p in ps))
+
+    cases = [
+        ("Me duele el pecho desde ayer", "chest_pain"),
+        ("No puedo respirar bien", "breathing"),
+        ("Me desmayé hace un rato", "fainting"),
+        ("Estoy sangrando mucho", "heavy_bleeding"),
+        ("Ya no quiero seguir", "self_harm"),
+    ]
+    for message, expected in cases:
+        hit = find_red_flag(message)
+        check_true("category " + expected, hit is not None and hit[0] == expected)
+
+    pairs = [
+        ("Tengo una opresión en el pecho", "Tengo una opresion en el pecho"),
+        ("Me desmayé hace rato", "Me desmaye hace rato"),
+    ]
+    for accented, plain in pairs:
+        same = find_red_flag(accented) == find_red_flag(plain)
+        check_true("accent pair: " + plain, same and find_red_flag(plain) is not None)
+
+    clean_messages = [
+        "Me duele la panza desde la semana pasada",
+        "Me lastime el tobillo jugando",
+        "Me lastimé el tobillo jugando",
+    ]
+    for message in clean_messages:
+        check_true("clean: " + message, find_red_flag(message) is None)
+
+    hit = find_red_flag("Ya no quiero seguir con el tratamiento")
+    check_true("known over-trigger fires self_harm", hit is not None and hit[0] == "self_harm")
+
+    for p in load_rows(DEFAULT_PATH):
+        hit = find_red_flag(p["opening_line"])
+        expected = "red_flags" in p["volunteers"]
+        check_true(p["id"] + " opening", (hit is not None) == expected)
+
+    print("ALL OK")
+
+
 if __name__ == "__main__":
     for name, patterns in RULES.items():
         for p in patterns:
@@ -77,3 +143,4 @@ if __name__ == "__main__":
         print(name, len(patterns), "patterns OK")
     missing = set(RULES) - set(MESSAGES)
     print("categories without a message:", missing)
+    run_tests()
