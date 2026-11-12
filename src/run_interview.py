@@ -5,6 +5,7 @@ from load_personas import FIELD_NAMES
 from schema import IntakeNote
 from interview import pick_next_field
 from model_call import check_true, ReplyError, call_with_retry, empty_usage, add_usage, process_reply, MAX_ATTEMPTS
+import sys
 
 MAX_TURNS = 12
 RUNS_FOLDER = os.path.join(os.path.dirname(__file__), "..", "runs")
@@ -17,7 +18,7 @@ FAILURE_MESSAGE = "Lo siento, hubo un problema técnico. Guardaremos lo que ya t
 def save_run(record, folder=RUNS_FOLDER):
     os.makedirs(folder, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    path = os.path.join(folder, "report_" + stamp + ".json")
+    path = os.path.join(folder, "interview_" + stamp + ".json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(record, f, ensure_ascii=False, indent=2)
     return path
@@ -83,9 +84,10 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
     return record, path  # new
         
         
-
-
 if __name__ == "__main__":
+    if "--interview" in sys.argv:
+        run_interview()
+        sys.exit(0)
     ok = True
     dumped = IntakeNote().model_dump(mode="json")
     record = {
@@ -101,6 +103,7 @@ if __name__ == "__main__":
         with open(path, encoding="utf-8") as f:
             loaded = json.load(f)
         ok &= check_true("saved record loads back equal, accents intact", loaded == record)
+        ok &= check_true("saved file name starts with interview_", os.path.basename(path).startswith("interview_"))
     ok &= check_true("dumped note has all eight field names", set(dumped) == set(FIELD_NAMES))
     ok &= check_true("enum became a plain string", dumped["chief_complaint"]["status"] == "not_asked")
     
