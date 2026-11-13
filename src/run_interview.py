@@ -3,7 +3,7 @@ import os
 from datetime import datetime
 from load_personas import FIELD_NAMES
 from schema import IntakeNote, Finding, Status
-from interview import pick_next_field
+from interview import pick_next_field, fallback_question, FALLBACK_QUESTIONS
 from model_call import check_true, ReplyError, call_with_retry, empty_usage, add_usage, process_reply, MAX_ATTEMPTS
 import sys
 from redflags import find_red_flag, log_red_flag, MESSAGES, RED_FLAG_LOG_PATH
@@ -51,18 +51,25 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
         try:
             new_note, question, usage, retries = call(note, transcript)
         except ReplyError as e:
-            turns.append({"turn": turn, "usage": getattr(e, "usage", empty_usage()), "retries": MAX_ATTEMPTS - 1, "failed": True})
+            turns.append({"turn": turn, "usage": getattr(e, "usage", empty_usage()), "retries": MAX_ATTEMPTS - 1, "failed": True, "fallback": False})
             show(FAILURE_MESSAGE)
             end_reason = "model_failed"
             break
         note = new_note
-        turns.append({"turn": turn, "usage": usage, "retries": retries, "failed": False})
+        # A null question while fields remain must not end the interview; ask the fixed question instead.
+        if question is None and pick_next_field(note) is not None:
+            question = fallback_question(note)
+            fallback = True
+        else:
+            fallback = False
+        turns.append({"turn": turn, "usage": usage, "retries": retries, "failed": False, "fallback": fallback})
         if pick_next_field(note) is None:
             end_reason = "complete"
             show(CLOSING)
             transcript.append({"role": "assistant", "text": CLOSING})
             break
         if not question or not question.strip():
+            # Defensive only: the fallback above should make this unreachable.
             end_reason = "no_question"
             show(CLOSING)
             transcript.append({"role": "assistant", "text": CLOSING})
@@ -171,7 +178,7 @@ if __name__ == "__main__":
         ok &= check_true("redflag B: value", record["note"]["red_flags"]["value"] == "self_harm")
         ok &= check_true("redflag B: earlier field kept", record["note"]["chief_complaint"]["status"] == "stated")
 
-    # Step 14e: the six loop scenarios (19 checks)
+    # Step 14e: the six loop scenarios, no_question replaced by fallback in step 15d (21 checks)
     def failing_turn(note, transcript):
         error = ReplyError("scripted failure")
         error.usage = FAKE_USAGE
@@ -189,9 +196,14 @@ if __name__ == "__main__":
         ok &= check_true("loop complete: one turn", len(record["turns"]) == 1)
         ok &= check_true("loop complete: usage summed", record["usage_total"]["input_tokens"] == 100)
 
-        record, shown = run_case(temp, ["me duele la panza"], make_model([NO_QUESTION_TEXT]))
-        ok &= check_true("loop no_question: end_reason", record["end_reason"] == "no_question")
-        ok &= check_true("loop no_question: closing shown", CLOSING in shown)
+        record, shown = run_case(temp, ["me duele la panza", "salir"], make_model([NO_QUESTION_TEXT]))
+        expected_fallback = FALLBACK_QUESTIONS["onset"]
+        assistant_shown = [line for line in shown if line.startswith("Asistente: ")]
+        assistant_texts = [item["text"] for item in record["transcript"] if item["role"] == "assistant" and item["text"] != GREETING]
+        ok &= check_true("loop fallback: end_reason is not no_question", record["end_reason"] != "no_question")
+        ok &= check_true("loop fallback: first assistant line is the fallback", len(assistant_shown) > 0 and assistant_shown[0] == "Asistente: " + expected_fallback)
+        ok &= check_true("loop fallback: first turn marked fallback", record["turns"][0]["fallback"] is True)
+        ok &= check_true("loop fallback: transcript has the fallback", len(assistant_texts) > 0 and assistant_texts[0] == expected_fallback)
 
         record, shown = run_case(temp, ["a", "b"], make_model([ASK_TEXT, ASK_TEXT]), max_turns=2)
         ok &= check_true("loop max_turns: end_reason", record["end_reason"] == "max_turns")
