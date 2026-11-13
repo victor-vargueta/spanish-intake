@@ -38,7 +38,7 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
         if patient_text.lower() == QUIT_WORD:
             end_reason = "patient_quit"
             break
-        transcript.append({"role": "patient", "text": patient_text})  
+        transcript.append({"role": "patient", "text": patient_text})
         hit = find_red_flag(patient_text)
         if hit is not None:
             category, pattern = hit
@@ -49,38 +49,38 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
             end_reason = "red_flag"
             break
         try:
-            new_note, question, usage, retries = call(note, transcript)  
+            new_note, question, usage, retries = call(note, transcript)
         except ReplyError as e:
             turns.append({"turn": turn, "usage": getattr(e, "usage", empty_usage()), "retries": MAX_ATTEMPTS - 1, "failed": True})
             show(FAILURE_MESSAGE)
             end_reason = "model_failed"
             break
-        note = new_note  
-        turns.append({"turn": turn, "usage": usage, "retries": retries, "failed": False})  
-        if pick_next_field(note) is None:  
+        note = new_note
+        turns.append({"turn": turn, "usage": usage, "retries": retries, "failed": False})
+        if pick_next_field(note) is None:
             end_reason = "complete"
             show(CLOSING)
             transcript.append({"role": "assistant", "text": CLOSING})
             break
-        if not question or not question.strip():  
+        if not question or not question.strip():
             end_reason = "no_question"
             show(CLOSING)
             transcript.append({"role": "assistant", "text": CLOSING})
             break
-        if turn == max_turns:  
+        if turn == max_turns:
             end_reason = "max_turns"
             show(CLOSING)
             transcript.append({"role": "assistant", "text": CLOSING})
             break
-        show("Asistente: " + question) 
-        transcript.append({"role": "assistant", "text": question})  
+        show("Asistente: " + question)
+        transcript.append({"role": "assistant", "text": question})
 
     usage_total = empty_usage()
-    retries_total = 0  
-    for t in turns:  
+    retries_total = 0
+    for t in turns:
         usage_total = add_usage(usage_total, t["usage"])
         retries_total = retries_total + t["retries"]
-    record = {  
+    record = {
         "started_at": started_at,
         "interviewer_model": os.environ.get("INTERVIEWER_MODEL"),
         "end_reason": end_reason,
@@ -90,11 +90,11 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
         "transcript": transcript,
         "note": note.model_dump(mode="json"),
     }
-    path = save_run(record, folder)  
-    show("Guardado: " + path)  
-    return record, path  
-        
-        
+    path = save_run(record, folder)
+    show("Guardado: " + path)
+    return record, path
+
+
 if __name__ == "__main__":
     if "--interview" in sys.argv:
         run_interview()
@@ -117,7 +117,7 @@ if __name__ == "__main__":
         ok &= check_true("saved file name starts with interview_", os.path.basename(path).startswith("interview_"))
     ok &= check_true("dumped note has all eight field names", set(dumped) == set(FIELD_NAMES))
     ok &= check_true("enum became a plain string", dumped["chief_complaint"]["status"] == "not_asked")
-    
+
     def make_reader(replies):
         queue = list(replies)
         def fake_read(prompt):
@@ -141,10 +141,11 @@ if __name__ == "__main__":
     rest_without_complaint = {name: rest[name] for name in FIELD_NAMES if name != "chief_complaint"}
     REST_TEXT = json.dumps({"updates": rest_without_complaint, "question": None}, ensure_ascii=False)
     ALL_TEXT = json.dumps({"updates": {**rest, "chief_complaint": {"status": "stated", "value": "stomach ache", "evidence_quote": "me duele la panza"}}, "question": None}, ensure_ascii=False)
-    print("ALL OK" if ok else "SOME FAILED")
-    def never_called(note, transcript):
-            raise AssertionError("model must not be called")
 
+    def never_called(note, transcript):
+        raise AssertionError("model must not be called")
+
+    # Red flag scenarios A and B (12 checks)
     with tempfile.TemporaryDirectory() as temp:
         log_a = os.path.join(temp, "redflags_a.jsonl")
         shown = []
@@ -169,3 +170,57 @@ if __name__ == "__main__":
         ok &= check_true("redflag B: softer message shown", MESSAGES["self_harm"] in shown)
         ok &= check_true("redflag B: value", record["note"]["red_flags"]["value"] == "self_harm")
         ok &= check_true("redflag B: earlier field kept", record["note"]["chief_complaint"]["status"] == "stated")
+
+    # Step 14e: the six loop scenarios (19 checks)
+    def failing_turn(note, transcript):
+        error = ReplyError("scripted failure")
+        error.usage = FAKE_USAGE
+        raise error
+
+    def run_case(temp, replies, call, **extra):
+        shown = []
+        record, path = run_interview(read=make_reader(replies), show=shown.append, call=call, folder=temp, red_flag_log_path=os.path.join(temp, "redflags.jsonl"), **extra)
+        return record, shown
+
+    with tempfile.TemporaryDirectory() as temp:
+        record, shown = run_case(temp, ["me duele la panza"], make_model([ALL_TEXT]))
+        ok &= check_true("loop complete: end_reason", record["end_reason"] == "complete")
+        ok &= check_true("loop complete: closing shown", CLOSING in shown)
+        ok &= check_true("loop complete: one turn", len(record["turns"]) == 1)
+        ok &= check_true("loop complete: usage summed", record["usage_total"]["input_tokens"] == 100)
+
+        record, shown = run_case(temp, ["me duele la panza"], make_model([NO_QUESTION_TEXT]))
+        ok &= check_true("loop no_question: end_reason", record["end_reason"] == "no_question")
+        ok &= check_true("loop no_question: closing shown", CLOSING in shown)
+
+        record, shown = run_case(temp, ["a", "b"], make_model([ASK_TEXT, ASK_TEXT]), max_turns=2)
+        ok &= check_true("loop max_turns: end_reason", record["end_reason"] == "max_turns")
+        ok &= check_true("loop max_turns: two turns", len(record["turns"]) == 2)
+        ok &= check_true("loop max_turns: question asked once", shown.count("Asistente: Desde cuando le duele?") == 1)
+
+        record, shown = run_case(temp, ["me duele la panza"], failing_turn)
+        ok &= check_true("loop model_failed: end_reason", record["end_reason"] == "model_failed")
+        ok &= check_true("loop model_failed: message shown", FAILURE_MESSAGE in shown)
+        ok &= check_true("loop model_failed: failed turn recorded", record["turns"][0]["failed"] is True and record["turns"][0]["retries"] == MAX_ATTEMPTS - 1)
+        ok &= check_true("loop model_failed: usage counted", record["usage_total"]["input_tokens"] == 100)
+
+        record, shown = run_case(temp, ["Salir"], never_called)
+        ok &= check_true("loop patient_quit: end_reason", record["end_reason"] == "patient_quit")
+        ok &= check_true("loop patient_quit: no turns", record["turns"] == [])
+        ok &= check_true("loop patient_quit: transcript is greeting only", len(record["transcript"]) == 1)
+
+        retry_log = os.path.join(temp, "retries.jsonl")
+
+        def retrying_turn(note, transcript):
+            texts = iter(["this is not json", ASK_TEXT])
+            def fake_raw(n, t):
+                return next(texts), FAKE_USAGE
+            return call_with_retry(note, transcript, call=fake_raw, log_path=retry_log)
+
+        record, shown = run_case(temp, ["me duele la panza", "salir"], retrying_turn)
+        ok &= check_true("loop retry: retries_total", record["retries_total"] == 1)
+        ok &= check_true("loop retry: both attempts counted", record["usage_total"]["input_tokens"] == 200)
+        with open(retry_log, encoding="utf-8") as f:
+            ok &= check_true("loop retry: one retry logged", len(f.read().splitlines()) == 1)
+
+    print("ALL OK" if ok else "SOME FAILED")
