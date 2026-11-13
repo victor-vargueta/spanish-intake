@@ -57,7 +57,7 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
             break
         note = new_note
         # A null question while fields remain must not end the interview; ask the fixed question instead.
-        if question is None and pick_next_field(note) is not None:
+        if (not question or not question.strip()) and pick_next_field(note) is not None:
             question = fallback_question(note)
             fallback = True
         else:
@@ -204,6 +204,10 @@ if __name__ == "__main__":
         ok &= check_true("loop fallback: first assistant line is the fallback", len(assistant_shown) > 0 and assistant_shown[0] == "Asistente: " + expected_fallback)
         ok &= check_true("loop fallback: first turn marked fallback", record["turns"][0]["fallback"] is True)
         ok &= check_true("loop fallback: transcript has the fallback", len(assistant_texts) > 0 and assistant_texts[0] == expected_fallback)
+
+        BLANK_QUESTION_TEXT = json.dumps({"updates": {"chief_complaint": {"status": "stated", "value": "stomach ache", "evidence_quote": "me duele la panza"}}, "question": ""}, ensure_ascii=False)
+        record, shown = run_case(temp, ["me duele la panza", "salir"], make_model([BLANK_QUESTION_TEXT]))
+        ok &= check_true("loop fallback: blank question", record["end_reason"] != "no_question" and record["turns"][0]["fallback"] is True)
 
         record, shown = run_case(temp, ["a", "b"], make_model([ASK_TEXT, ASK_TEXT]), max_turns=2)
         ok &= check_true("loop max_turns: end_reason", record["end_reason"] == "max_turns")
