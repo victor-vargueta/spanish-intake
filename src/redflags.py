@@ -1,7 +1,11 @@
+import os
 import re
 import unicodedata
 from model_call import check_true
 from load_personas import load_rows, DEFAULT_PATH
+import json
+import tempfile
+from pathlib import Path
 
 
 RULES = {
@@ -74,6 +78,14 @@ MESSAGES = {
     "self_harm": SELF_HARM
 }
 
+RED_FLAG_LOG_PATH = Path(__file__).resolve().parent.parent / "runs" / "redflags.jsonl"
+
+def log_red_flag(category, pattern, message, path=RED_FLAG_LOG_PATH):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    line = {"category": category, "pattern": pattern, "message_start": message[:200]}
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(line, ensure_ascii=False) + "\n")
+
 
 def strip_accents(message):
     lowered = message.lower()
@@ -132,6 +144,20 @@ def run_tests():
         hit = find_red_flag(p["opening_line"])
         expected = "red_flags" in p["volunteers"]
         check_true(p["id"] + " opening", (hit is not None) == expected)
+    
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "redflags.jsonl"
+        log_red_flag("chest_pain", "opresion", "x" * 300, path)
+        lines = path.read_text(encoding="utf-8").splitlines()
+        check_true("log: one line after one call", len(lines) == 1)
+        row = json.loads(lines[0])
+        check_true("log: exact keys", set(row) == {"category", "pattern", "message_start"})
+        check_true("log: values stored", row["category"] == "chest_pain" and row["pattern"] == "opresion")
+        check_true("log: message cut to 200", len(row["message_start"]) == 200)
+        log_red_flag("fainting", "me desmaye", "Me desmayé hace rato", path)
+        raw = path.read_text(encoding="utf-8")
+        check_true("log: second call appends", len(raw.splitlines()) == 2)
+        check_true("log: accents kept", "desmayé" in raw)
 
     print("ALL OK")
 
