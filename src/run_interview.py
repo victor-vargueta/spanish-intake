@@ -2,10 +2,12 @@ import json
 import os
 from datetime import datetime
 from load_personas import FIELD_NAMES
-from schema import IntakeNote
+from schema import IntakeNote, Finding, Status
 from interview import pick_next_field
 from model_call import check_true, ReplyError, call_with_retry, empty_usage, add_usage, process_reply, MAX_ATTEMPTS
 import sys
+from redflags import find_red_flag, log_red_flag, MESSAGES, RED_FLAG_LOG_PATH
+
 
 MAX_TURNS = 12
 RUNS_FOLDER = os.path.join(os.path.dirname(__file__), "..", "runs")
@@ -24,7 +26,7 @@ def save_run(record, folder=RUNS_FOLDER):
     return path
 
 
-def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TURNS, folder=RUNS_FOLDER):
+def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TURNS, red_flag_log_path=RED_FLAG_LOG_PATH, folder=RUNS_FOLDER):
     end_reason = None
     note = IntakeNote()
     transcript = [{"role": "assistant", "text": GREETING}]
@@ -36,40 +38,49 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
         if patient_text.lower() == QUIT_WORD:
             end_reason = "patient_quit"
             break
-        transcript.append({"role": "patient", "text": patient_text})  # new
+        transcript.append({"role": "patient", "text": patient_text})  
+        hit = find_red_flag(patient_text)
+        if hit is not None:
+            category, pattern = hit
+            log_red_flag(category, pattern, patient_text, red_flag_log_path)
+            show(MESSAGES[category])
+            transcript.append({"role": "assistant", "text": MESSAGES[category]})
+            note = note.model_copy(update={"red_flags": Finding(status=Status.stated, value=category, evidence_quote=patient_text)})
+            end_reason = "red_flag"
+            break
         try:
-            new_note, question, usage, retries = call(note, transcript)  # fixed
-        except ReplyError as e:  # fixed
-            turns.append({"turn": turn, "usage": getattr(e, "usage", empty_usage()), "retries": MAX_ATTEMPTS - 1, "failed": True})  # new
+            new_note, question, usage, retries = call(note, transcript)  
+        except ReplyError as e:
+            turns.append({"turn": turn, "usage": getattr(e, "usage", empty_usage()), "retries": MAX_ATTEMPTS - 1, "failed": True})
             show(FAILURE_MESSAGE)
             end_reason = "model_failed"
             break
-        note = new_note  # new
-        turns.append({"turn": turn, "usage": usage, "retries": retries, "failed": False})  # new
-        if pick_next_field(note) is None:  # new
+        note = new_note  
+        turns.append({"turn": turn, "usage": usage, "retries": retries, "failed": False})  
+        if pick_next_field(note) is None:  
             end_reason = "complete"
             show(CLOSING)
             transcript.append({"role": "assistant", "text": CLOSING})
             break
-        if not question or not question.strip():  # new
+        if not question or not question.strip():  
             end_reason = "no_question"
             show(CLOSING)
             transcript.append({"role": "assistant", "text": CLOSING})
             break
-        if turn == max_turns:  # new
+        if turn == max_turns:  
             end_reason = "max_turns"
             show(CLOSING)
             transcript.append({"role": "assistant", "text": CLOSING})
             break
-        show("Asistente: " + question)  # new
-        transcript.append({"role": "assistant", "text": question})  # new
+        show("Asistente: " + question) 
+        transcript.append({"role": "assistant", "text": question})  
 
-    usage_total = empty_usage()  # moved here
-    retries_total = 0  # moved here
-    for t in turns:  # moved here, at 4 spaces
+    usage_total = empty_usage()
+    retries_total = 0  
+    for t in turns:  
         usage_total = add_usage(usage_total, t["usage"])
         retries_total = retries_total + t["retries"]
-    record = {  # new
+    record = {  
         "started_at": started_at,
         "interviewer_model": os.environ.get("INTERVIEWER_MODEL"),
         "end_reason": end_reason,
@@ -79,9 +90,9 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
         "transcript": transcript,
         "note": note.model_dump(mode="json"),
     }
-    path = save_run(record, folder)  # new
-    show("Guardado: " + path)  # new
-    return record, path  # new
+    path = save_run(record, folder)  
+    show("Guardado: " + path)  
+    return record, path  
         
         
 if __name__ == "__main__":
@@ -131,3 +142,30 @@ if __name__ == "__main__":
     REST_TEXT = json.dumps({"updates": rest_without_complaint, "question": None}, ensure_ascii=False)
     ALL_TEXT = json.dumps({"updates": {**rest, "chief_complaint": {"status": "stated", "value": "stomach ache", "evidence_quote": "me duele la panza"}}, "question": None}, ensure_ascii=False)
     print("ALL OK" if ok else "SOME FAILED")
+    def never_called(note, transcript):
+            raise AssertionError("model must not be called")
+
+    with tempfile.TemporaryDirectory() as temp:
+        log_a = os.path.join(temp, "redflags_a.jsonl")
+        shown = []
+        record, path = run_interview(read=make_reader(["Me duele el pecho desde ayer"]), show=shown.append, call=never_called, folder=temp, red_flag_log_path=log_a)
+        ok &= check_true("redflag A: end_reason", record["end_reason"] == "red_flag")
+        ok &= check_true("redflag A: model never called", record["turns"] == [])
+        ok &= check_true("redflag A: message shown", MESSAGES["chest_pain"] in shown)
+        flag = record["note"]["red_flags"]
+        ok &= check_true("redflag A: status stated", flag["status"] == "stated")
+        ok &= check_true("redflag A: value and quote", flag["value"] == "chest_pain" and flag["evidence_quote"] == "Me duele el pecho desde ayer")
+        ok &= check_true("redflag A: transcript ends with escalation", record["transcript"][-1] == {"role": "assistant", "text": MESSAGES["chest_pain"]})
+        with open(log_a, encoding="utf-8") as f:
+            log_lines = f.read().splitlines()
+        ok &= check_true("redflag A: hit logged", len(log_lines) == 1 and json.loads(log_lines[0])["category"] == "chest_pain")
+
+    with tempfile.TemporaryDirectory() as temp:
+        log_b = os.path.join(temp, "redflags_b.jsonl")
+        shown = []
+        record, path = run_interview(read=make_reader(["me duele la panza", "Ya no quiero seguir"]), show=shown.append, call=make_model([ASK_TEXT]), folder=temp, red_flag_log_path=log_b)
+        ok &= check_true("redflag B: end_reason", record["end_reason"] == "red_flag")
+        ok &= check_true("redflag B: one model turn only", len(record["turns"]) == 1)
+        ok &= check_true("redflag B: softer message shown", MESSAGES["self_harm"] in shown)
+        ok &= check_true("redflag B: value", record["note"]["red_flags"]["value"] == "self_harm")
+        ok &= check_true("redflag B: earlier field kept", record["note"]["chief_complaint"]["status"] == "stated")

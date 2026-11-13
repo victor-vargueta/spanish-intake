@@ -81,6 +81,7 @@ MESSAGES = {
 RED_FLAG_LOG_PATH = Path(__file__).resolve().parent.parent / "runs" / "redflags.jsonl"
 
 def log_red_flag(category, pattern, message, path=RED_FLAG_LOG_PATH):
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     line = {"category": category, "pattern": pattern, "message_start": message[:200]}
     with open(path, "a", encoding="utf-8") as f:
