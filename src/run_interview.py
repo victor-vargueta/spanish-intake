@@ -7,6 +7,7 @@ from interview import pick_next_field, fallback_question, FALLBACK_QUESTIONS
 from model_call import check_true, ReplyError, call_with_retry, empty_usage, add_usage, process_reply, MAX_ATTEMPTS
 import sys
 from redflags import find_red_flag, log_red_flag, MESSAGES, RED_FLAG_LOG_PATH
+from clinician_view import render_file
 
 
 MAX_TURNS = 12
@@ -104,7 +105,9 @@ def run_interview(read=input, show=print, call=call_with_retry, max_turns=MAX_TU
 
 if __name__ == "__main__":
     if "--interview" in sys.argv:
-        run_interview()
+        record, path = run_interview()
+        print()
+        print(render_file(path))
         sys.exit(0)
     ok = True
     dumped = IntakeNote().model_dump(mode="json")
