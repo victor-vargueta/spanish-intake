@@ -1,0 +1,13 @@
+{
+  "item_id": "item_029",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "invented",
+      "quote": "yes",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

@@ -1,0 +1,19 @@
+{
+  "item_id": "item_022",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "dizziness; rash",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "patient_unsure",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

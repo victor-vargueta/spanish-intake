@@ -1,0 +1,13 @@
+{
+  "item_id": "item_023",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "invented",
+      "quote": "ibuprofen and metformin; naproxen",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

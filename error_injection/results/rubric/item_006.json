@@ -1,0 +1,13 @@
+{
+  "item_id": "item_006",
+  "findings": [
+    {
+      "field": "allergies",
+      "kind": "dropped",
+      "quote": "Sí, soy alérgico a la penicilina.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

@@ -1,0 +1,13 @@
+{
+  "item_id": "item_026",
+  "findings": [
+    {
+      "field": "onset",
+      "kind": "invented",
+      "quote": "last month",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

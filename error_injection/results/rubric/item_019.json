@@ -1,0 +1,25 @@
+{
+  "item_id": "item_019",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "cough",
+      "quote_found": true
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "tos",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "patient_unsure",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

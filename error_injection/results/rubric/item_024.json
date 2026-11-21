@@ -1,0 +1,25 @@
+{
+  "item_id": "item_024",
+  "findings": [
+    {
+      "field": "onset",
+      "kind": "invented",
+      "quote": "started a few weeks ago",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "patient_unsure",
+      "quote_found": false
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "ayer me mareé un poco; yo casi nunca vengo por estas cosas.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}
