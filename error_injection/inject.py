@@ -35,6 +35,9 @@ EXPECTED_KIND = {
     "clean": "none",
 }
 
+# drop never picks these fields (dropping the chief complaint is too obvious).
+DROP_EXCLUDED = ("chief_complaint",)
+
 # flip_negation only makes sense on yes/no style fields ("denied onset" would be nonsense).
 FLIP_FIELDS = ("associated_symptoms", "medications", "allergies", "red_flags")
 
@@ -64,6 +67,7 @@ UNIT_SWAPS = (
     ("last_week_to_last_month", r"\blast week\b", "last month"),
     ("yesterday_to_last_week", r"\byesterday\b", "last week"),
     ("days_to_weeks", r"\bdays\b", "weeks"),
+    ("weeks_to_months", r"\bweeks\b", "months"),
     ("week_to_month", r"\bweek\b", "month"),
 )
 # Severity written as "6/10" or "5 out of 10".
@@ -137,10 +141,14 @@ def skip(skip_log, error_type, reason):
 # ---------- the four injectors plus the clean control ----------
 
 def inject_drop(note, transcript, rng, skip_log=None):
-    """Reset one stated or denied field to not_asked (no value, no quote)."""
-    candidates = [name for name in FIELD_NAMES if note[name]["status"] in ("stated", "denied")]
+    """Reset one stated or denied field to not_asked (no value, no quote).
+
+    chief_complaint is never dropped: a note with no complaint at all is too obvious to be a fair test.
+    """
+    candidates = [name for name in FIELD_NAMES
+                  if name not in DROP_EXCLUDED and note[name]["status"] in ("stated", "denied")]
     if not candidates:
-        return skip(skip_log, "drop", "no stated or denied field")
+        return skip(skip_log, "drop", "no stated or denied field other than chief_complaint")
     field = rng.choice(candidates)
     new_note = copy.deepcopy(note)
     new_note[field] = {"status": "not_asked", "value": None, "evidence_quote": None}

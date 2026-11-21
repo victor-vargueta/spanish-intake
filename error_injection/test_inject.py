@@ -119,8 +119,21 @@ note = empty_note()
 note["severity"] = {"status": "patient_unsure", "value": None, "evidence_quote": "no sé"}
 skips = []
 assert inject_drop(note, SHORT_TRANSCRIPT, random.Random(42), skips) is None
-assert skips == [{"error_type": "drop", "reason": "no stated or denied field"}]
+assert skips == [{"error_type": "drop", "reason": "no stated or denied field other than chief_complaint"}]
 passed("drop skips (and logs) a note with no stated or denied field")
+
+note = empty_note()
+note["chief_complaint"] = stated("headache", "me duele la cabeza")
+skips = []
+assert inject_drop(note, SHORT_TRANSCRIPT, random.Random(42), skips) is None
+assert skips[0]["error_type"] == "drop"
+passed("drop skips a note whose only stated field is chief_complaint")
+
+for seed in range(50):
+    for run_name, transcript, note in sources:
+        result = inject_drop(note, transcript, random.Random(seed))
+        assert result is None or result[1]["field"] != "chief_complaint"
+passed("drop never picks chief_complaint (50 seeds, all 7 notes)")
 
 # ---------- 4. flip_negation ----------
 
@@ -204,6 +217,7 @@ assert change_options("last week") == [("last_week_to_last_month", "last month")
 assert change_options("since yesterday") == [("yesterday_to_last_week", "since last week")]
 assert change_options("yesterday") == [("yesterday_to_last_week", "last week")]
 assert change_options("started days ago") == [("days_to_weeks", "started weeks ago")]
+assert change_options("3 weeks ago") == [("weeks_to_months", "3 months ago")]
 assert change_options("for a week") == [("week_to_month", "for a month")]
 assert change_options("started Sunday") == []
 passed("each word swap rule fires on its phrase, and nothing fires on 'started Sunday'")
