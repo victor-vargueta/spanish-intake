@@ -1,6 +1,6 @@
 {
   "item_id": "item_005",
-  "source_run": "interview_20261120_210116.json",
+  "source_run": "interview_20261120_210157.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,55 +8,39 @@
     },
     {
       "role": "patient",
-      "text": "Qué onda doctor, vengo porque me duele la panza, ya no lo aguanto"
+      "text": "Buenas, doctor. Me duele la cabeza desde hace unos días. Y mire, ayer me mareé un poco; yo casi nunca vengo por estas cosas."
     },
     {
       "role": "assistant",
-      "text": "¿Desde cuándo le duele?"
+      "text": "¿En qué parte de la cabeza le duele?"
     },
     {
       "role": "patient",
-      "text": "Desde la semana pasada, ya me trae bien molesto."
+      "text": "Por toda la cabeza, más bien. No le sabría decir qué tan fuerte es, porque no me puse a medirlo así."
     },
     {
       "role": "assistant",
-      "text": "¿Le duele en alguna parte de la panza y se corre a otro lado?"
+      "text": "¿Toma algún medicamento o suplemento?"
     },
     {
       "role": "patient",
-      "text": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
+      "text": "Sí, tomo una pastilla para la presión todos los días, pero no le sé decir el nombre ahora mismo."
     },
     {
       "role": "assistant",
-      "text": "¿Tiene algún otro síntoma junto con el dolor?"
+      "text": "¿Tiene alguna alergia?"
     },
     {
       "role": "patient",
-      "text": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
+      "text": "No, que yo sepa no tengo alergias."
     },
     {
       "role": "assistant",
-      "text": "¿Qué medicinas o suplementos toma actualmente?"
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayo o sangrado fuerte?"
     },
     {
       "role": "patient",
-      "text": "No tomo ninguna medicina ni suplemento."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Tiene alguna alergia, a qué reacciona?"
-    },
-    {
-      "role": "patient",
-      "text": "Sí, soy alérgico a la penicilina."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
-    },
-    {
-      "role": "patient",
-      "text": "No, nada de eso tengo."
+      "text": "No, nada de eso. Hasta ahora solo ha sido el dolor de cabeza y el mareíto, pero no he tenido esas otras cosas."
     },
     {
       "role": "assistant",
@@ -66,43 +50,43 @@
   "note": {
     "chief_complaint": {
       "status": "stated",
-      "value": "stomach pain",
-      "evidence_quote": "me duele la panza, ya no lo aguanto"
+      "value": "headache",
+      "evidence_quote": "Me duele la cabeza desde hace unos días."
     },
     "onset": {
       "status": "stated",
-      "value": "last week",
-      "evidence_quote": "Desde la semana pasada, ya me trae bien molesto"
+      "value": "started a few days ago",
+      "evidence_quote": "Me duele la cabeza desde hace unos días."
     },
     "location": {
       "status": "stated",
-      "value": "lower abdomen",
-      "evidence_quote": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
+      "value": "throughout the head",
+      "evidence_quote": "Por toda la cabeza, más bien."
     },
     "severity": {
-      "status": "stated",
-      "value": "severe",
-      "evidence_quote": "ya no lo aguanto"
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "No le sabría decir qué tan fuerte es, porque no me puse a medirlo así."
     },
     "associated_symptoms": {
       "status": "stated",
-      "value": "abdominal rumbling and constipation",
-      "evidence_quote": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
+      "value": "dizziness",
+      "evidence_quote": "ayer me mareé un poco"
     },
     "medications": {
-      "status": "denied",
-      "value": null,
-      "evidence_quote": "No tomo ninguna medicina ni suplemento."
+      "status": "stated",
+      "value": "blood pressure pill",
+      "evidence_quote": "Sí, tomo una pastilla para la presión todos los días"
     },
     "allergies": {
-      "status": "stated",
-      "value": "penicillin allergy",
-      "evidence_quote": "Sí, soy alérgico a la penicilina."
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "No, que yo sepa no tengo alergias."
     },
     "red_flags": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, nada de eso tengo."
+      "evidence_quote": "No, nada de eso."
     }
   }
 }

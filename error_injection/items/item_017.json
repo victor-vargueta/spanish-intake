@@ -37,9 +37,9 @@
       "evidence_quote": null
     },
     "associated_symptoms": {
-      "status": "stated",
-      "value": "cough",
-      "evidence_quote": "tos"
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
     },
     "medications": {
       "status": "not_asked",
@@ -52,9 +52,9 @@
       "evidence_quote": null
     },
     "red_flags": {
-      "status": "stated",
-      "value": "chest_pain",
-      "evidence_quote": "Doctor, desde ayer siento presión en el pecho y me falta el aire."
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
     }
   }
 }

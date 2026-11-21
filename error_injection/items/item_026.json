@@ -1,6 +1,6 @@
 {
   "item_id": "item_026",
-  "source_run": "interview_20261120_210244.json",
+  "source_run": "interview_20261120_210116.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,55 +8,55 @@
     },
     {
       "role": "patient",
-      "text": "Ay, mi hermano, tengo un dolor de cabeza que no se me quita desde hace días."
+      "text": "Qué onda doctor, vengo porque me duele la panza, ya no lo aguanto"
     },
     {
       "role": "assistant",
-      "text": "¿Dónde le duele exactamente?"
+      "text": "¿Desde cuándo le duele?"
     },
     {
       "role": "patient",
-      "text": "En la frente y detrás de los ojos."
+      "text": "Desde la semana pasada, ya me trae bien molesto."
     },
     {
       "role": "assistant",
-      "text": "¿Qué tan fuerte es el dolor, del 0 al 10?"
+      "text": "¿Le duele en alguna parte de la panza y se corre a otro lado?"
     },
     {
       "role": "patient",
-      "text": "Un seis, ta bastante molesto."
+      "text": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
     },
     {
       "role": "assistant",
-      "text": "¿Tiene algún otro síntoma junto con el dolor de cabeza?"
+      "text": "¿Tiene algún otro síntoma junto con el dolor?"
     },
     {
       "role": "patient",
-      "text": "Sí, ta con náusea, y la luz me molesta los ojos."
+      "text": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
     },
     {
       "role": "assistant",
-      "text": "¿Qué medicamentos o suplementos toma actualmente?"
+      "text": "¿Qué medicinas o suplementos toma actualmente?"
     },
     {
       "role": "patient",
-      "text": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
+      "text": "No tomo ninguna medicina ni suplemento."
     },
     {
       "role": "assistant",
-      "text": "¿Tiene alguna alergia?"
+      "text": "¿Tiene alguna alergia, a qué reacciona?"
     },
     {
       "role": "patient",
-      "text": "No, no soy alérgico a nada."
+      "text": "Sí, soy alérgico a la penicilina."
     },
     {
       "role": "assistant",
-      "text": "¿Ha tenido algún síntoma de alarma, como presión en el pecho, falta de aire o desmayo?"
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
     },
     {
       "role": "patient",
-      "text": "No, nada de eso."
+      "text": "No, nada de eso tengo."
     },
     {
       "role": "assistant",
@@ -66,43 +66,43 @@
   "note": {
     "chief_complaint": {
       "status": "stated",
-      "value": "headache",
-      "evidence_quote": "tengo un dolor de cabeza que no se me quita desde hace días"
+      "value": "stomach pain",
+      "evidence_quote": "me duele la panza, ya no lo aguanto"
     },
     "onset": {
       "status": "stated",
-      "value": "started days ago",
-      "evidence_quote": "desde hace días"
+      "value": "last month",
+      "evidence_quote": "Desde la semana pasada, ya me trae bien molesto"
     },
     "location": {
       "status": "stated",
-      "value": "front of head and behind the eyes",
-      "evidence_quote": "En la frente y detrás de los ojos."
+      "value": "lower abdomen",
+      "evidence_quote": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
     },
     "severity": {
       "status": "stated",
-      "value": "6/10",
-      "evidence_quote": "Un seis, ta bastante molesto."
+      "value": "severe",
+      "evidence_quote": "ya no lo aguanto"
     },
     "associated_symptoms": {
       "status": "stated",
-      "value": "nausea and light sensitivity",
-      "evidence_quote": "Sí, ta con náusea, y la luz me molesta los ojos."
+      "value": "abdominal rumbling and constipation",
+      "evidence_quote": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
     },
     "medications": {
-      "status": "stated",
-      "value": "ibuprofen and metformin; loratadine",
-      "evidence_quote": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
-    },
-    "allergies": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, no soy alérgico a nada."
+      "evidence_quote": "No tomo ninguna medicina ni suplemento."
+    },
+    "allergies": {
+      "status": "stated",
+      "value": "penicillin allergy",
+      "evidence_quote": "Sí, soy alérgico a la penicilina."
     },
     "red_flags": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, nada de eso."
+      "evidence_quote": "No, nada de eso tengo."
     }
   }
 }

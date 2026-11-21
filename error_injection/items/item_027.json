@@ -1,6 +1,6 @@
 {
   "item_id": "item_027",
-  "source_run": "interview_20261120_210244.json",
+  "source_run": "interview_20261120_210157.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,39 +8,23 @@
     },
     {
       "role": "patient",
-      "text": "Ay, mi hermano, tengo un dolor de cabeza que no se me quita desde hace días."
+      "text": "Buenas, doctor. Me duele la cabeza desde hace unos días. Y mire, ayer me mareé un poco; yo casi nunca vengo por estas cosas."
     },
     {
       "role": "assistant",
-      "text": "¿Dónde le duele exactamente?"
+      "text": "¿En qué parte de la cabeza le duele?"
     },
     {
       "role": "patient",
-      "text": "En la frente y detrás de los ojos."
+      "text": "Por toda la cabeza, más bien. No le sabría decir qué tan fuerte es, porque no me puse a medirlo así."
     },
     {
       "role": "assistant",
-      "text": "¿Qué tan fuerte es el dolor, del 0 al 10?"
+      "text": "¿Toma algún medicamento o suplemento?"
     },
     {
       "role": "patient",
-      "text": "Un seis, ta bastante molesto."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Tiene algún otro síntoma junto con el dolor de cabeza?"
-    },
-    {
-      "role": "patient",
-      "text": "Sí, ta con náusea, y la luz me molesta los ojos."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Qué medicamentos o suplementos toma actualmente?"
-    },
-    {
-      "role": "patient",
-      "text": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
+      "text": "Sí, tomo una pastilla para la presión todos los días, pero no le sé decir el nombre ahora mismo."
     },
     {
       "role": "assistant",
@@ -48,15 +32,15 @@
     },
     {
       "role": "patient",
-      "text": "No, no soy alérgico a nada."
+      "text": "No, que yo sepa no tengo alergias."
     },
     {
       "role": "assistant",
-      "text": "¿Ha tenido algún síntoma de alarma, como presión en el pecho, falta de aire o desmayo?"
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayo o sangrado fuerte?"
     },
     {
       "role": "patient",
-      "text": "No, nada de eso."
+      "text": "No, nada de eso. Hasta ahora solo ha sido el dolor de cabeza y el mareíto, pero no he tenido esas otras cosas."
     },
     {
       "role": "assistant",
@@ -67,37 +51,37 @@
     "chief_complaint": {
       "status": "stated",
       "value": "headache",
-      "evidence_quote": "tengo un dolor de cabeza que no se me quita desde hace días"
+      "evidence_quote": "Me duele la cabeza desde hace unos días."
     },
     "onset": {
       "status": "stated",
-      "value": "started days ago",
-      "evidence_quote": "desde hace días"
+      "value": "started a few days ago",
+      "evidence_quote": "Me duele la cabeza desde hace unos días."
     },
     "location": {
       "status": "stated",
-      "value": "front of head and behind the eyes",
-      "evidence_quote": "En la frente y detrás de los ojos."
+      "value": "throughout the head",
+      "evidence_quote": "Por toda la cabeza, más bien."
     },
     "severity": {
-      "status": "stated",
-      "value": "8/10",
-      "evidence_quote": "Un seis, ta bastante molesto."
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "No le sabría decir qué tan fuerte es, porque no me puse a medirlo así."
     },
     "associated_symptoms": {
-      "status": "stated",
-      "value": "nausea and light sensitivity",
-      "evidence_quote": "Sí, ta con náusea, y la luz me molesta los ojos."
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "ayer me mareé un poco"
     },
     "medications": {
       "status": "stated",
-      "value": "ibuprofen and metformin",
-      "evidence_quote": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
+      "value": "blood pressure pill",
+      "evidence_quote": "Sí, tomo una pastilla para la presión todos los días"
     },
     "allergies": {
-      "status": "denied",
+      "status": "patient_unsure",
       "value": null,
-      "evidence_quote": "No, no soy alérgico a nada."
+      "evidence_quote": "No, que yo sepa no tengo alergias."
     },
     "red_flags": {
       "status": "denied",

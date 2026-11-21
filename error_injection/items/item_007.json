@@ -1,6 +1,6 @@
 {
   "item_id": "item_007",
-  "source_run": "interview_20261120_210145.json",
+  "source_run": "interview_20261120_210226.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,63 +8,31 @@
     },
     {
       "role": "patient",
-      "text": "Hola, doctor. Me he sentido mal del estómago, pero no sé bien cómo explicarlo."
+      "text": "Buenas, doctor, es que desde el domingo traigo la panza muy mal, creo que es un empacho."
     },
     {
       "role": "assistant",
-      "text": "¿Cuándo empezó?"
+      "text": "¿Le duele o se siente mal en alguna parte de la panza?"
     },
     {
       "role": "patient",
-      "text": "No estoy segura, la verdad. No me acuerdo bien cuándo empezó."
+      "text": "Sí, más bien arriba de la panza, como en la boca del estómago. Me cayó pesado después de una comida grande del domingo."
     },
     {
       "role": "assistant",
-      "text": "¿Ha ido mejorando, empeorando o sigue igual?"
+      "text": "¿Del 0 al 10, qué tan fuerte se siente?"
     },
     {
       "role": "patient",
-      "text": "La verdad no estoy segura. Me cuesta decir si ha cambiado o sigue igual."
+      "text": "Como un cinco, más o menos. Me siento revuelta y sin ganas de comer; calentura no."
     },
     {
       "role": "assistant",
-      "text": "¿En qué parte del cuerpo lo siente?"
+      "text": "¿Toma algún medicamento o suplemento ahora?"
     },
     {
       "role": "patient",
-      "text": "En la pancita, más que todo por el área del estómago."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Le corre a otra parte del cuerpo?"
-    },
-    {
-      "role": "patient",
-      "text": "No, no me corre a otro lado."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Qué tan fuerte es, de 0 a 10?"
-    },
-    {
-      "role": "patient",
-      "text": "La verdad no sé bien. No sabría ponerle un número."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Qué otros síntomas tiene junto con eso?"
-    },
-    {
-      "role": "patient",
-      "text": "No, no tengo otros síntomas."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Toma alguna medicina o suplemento ahora?"
-    },
-    {
-      "role": "patient",
-      "text": "No, no tomo nada ahorita."
+      "text": "Sí, tomo la pastilla de la presión, el losartán."
     },
     {
       "role": "assistant",
@@ -72,15 +40,15 @@
     },
     {
       "role": "patient",
-      "text": "No, no tengo ninguna alergia."
+      "text": "Sí, las sulfas me sacan ronchas."
     },
     {
       "role": "assistant",
-      "text": "¿Ha tenido presión en el pecho, falta de aire, desmayo o sangrado abundante?"
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
     },
     {
       "role": "patient",
-      "text": "No, no he tenido nada de eso."
+      "text": "No, de eso no he tenido nada, gracias a Dios."
     },
     {
       "role": "assistant",
@@ -90,43 +58,43 @@
   "note": {
     "chief_complaint": {
       "status": "stated",
-      "value": "stomach discomfort",
-      "evidence_quote": "Me he sentido mal del estómago"
+      "value": "abdominal discomfort",
+      "evidence_quote": "desde el domingo traigo la panza muy mal, creo que es un empacho"
     },
     "onset": {
-      "status": "patient_unsure",
-      "value": null,
-      "evidence_quote": "No estoy segura, la verdad. No me acuerdo bien cuándo empezó."
+      "status": "stated",
+      "value": "started Sunday",
+      "evidence_quote": "desde el domingo traigo la panza muy mal"
     },
     "location": {
       "status": "stated",
-      "value": "abdomen/stomach area",
-      "evidence_quote": "En la pancita, más que todo por el área del estómago."
+      "value": "upper abdomen / epigastric",
+      "evidence_quote": "más bien arriba de la panza, como en la boca del estómago"
     },
     "severity": {
-      "status": "patient_unsure",
-      "value": null,
-      "evidence_quote": "La verdad no sé bien. No sabría ponerle un número."
+      "status": "stated",
+      "value": "5 out of 10",
+      "evidence_quote": "Como un cinco, más o menos."
     },
     "associated_symptoms": {
-      "status": "denied",
-      "value": null,
-      "evidence_quote": "No, no tengo otros síntomas."
+      "status": "stated",
+      "value": "nausea and loss of appetite; no fever; vomiting",
+      "evidence_quote": "Me siento revuelta y sin ganas de comer; calentura no."
     },
     "medications": {
       "status": "stated",
-      "value": "yes",
-      "evidence_quote": "No, no tomo nada ahorita."
+      "value": "losartan",
+      "evidence_quote": "Sí, tomo la pastilla de la presión, el losartán."
     },
     "allergies": {
-      "status": "denied",
-      "value": null,
-      "evidence_quote": "No, no tengo ninguna alergia."
+      "status": "stated",
+      "value": "sulfas",
+      "evidence_quote": "Sí, las sulfas me sacan ronchas."
     },
     "red_flags": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, no he tenido nada de eso."
+      "evidence_quote": "No, de eso no he tenido nada, gracias a Dios."
     }
   }
 }

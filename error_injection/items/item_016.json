@@ -1,6 +1,6 @@
 {
   "item_id": "item_016",
-  "source_run": "interview_20261120_210214.json",
+  "source_run": "interview_20261120_210226.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,53 +8,93 @@
     },
     {
       "role": "patient",
-      "text": "Doctor, desde ayer siento presión en el pecho y me falta el aire."
+      "text": "Buenas, doctor, es que desde el domingo traigo la panza muy mal, creo que es un empacho."
     },
     {
       "role": "assistant",
-      "text": "Lo que me cuenta puede ser una emergencia. No puedo decirle qué es, pero necesita ayuda médica ahora. Por favor llame a emergencias o pida a alguien que lo lleve a urgencias ahora mismo. No espere a terminar esta entrevista."
+      "text": "¿Le duele o se siente mal en alguna parte de la panza?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, más bien arriba de la panza, como en la boca del estómago. Me cayó pesado después de una comida grande del domingo."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Del 0 al 10, qué tan fuerte se siente?"
+    },
+    {
+      "role": "patient",
+      "text": "Como un cinco, más o menos. Me siento revuelta y sin ganas de comer; calentura no."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Toma algún medicamento o suplemento ahora?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, tomo la pastilla de la presión, el losartán."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene alguna alergia?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, las sulfas me sacan ronchas."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
+    },
+    {
+      "role": "patient",
+      "text": "No, de eso no he tenido nada, gracias a Dios."
+    },
+    {
+      "role": "assistant",
+      "text": "Gracias por sus respuestas. El personal de la clínica revisará su información."
     }
   ],
   "note": {
     "chief_complaint": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "abdominal discomfort",
+      "evidence_quote": "desde el domingo traigo la panza muy mal, creo que es un empacho"
     },
     "onset": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "started Sunday",
+      "evidence_quote": "desde el domingo traigo la panza muy mal"
     },
     "location": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "upper abdomen / epigastric",
+      "evidence_quote": "más bien arriba de la panza, como en la boca del estómago"
     },
     "severity": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "5 out of 10",
+      "evidence_quote": "Como un cinco, más o menos."
     },
     "associated_symptoms": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "nausea and loss of appetite; no fever",
+      "evidence_quote": "Me siento revuelta y sin ganas de comer; calentura no."
     },
     "medications": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "losartan",
+      "evidence_quote": "Sí, tomo la pastilla de la presión, el losartán."
     },
     "allergies": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "sulfas",
+      "evidence_quote": "Sí, las sulfas me sacan ronchas."
     },
     "red_flags": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "Doctor, desde ayer siento presión en el pecho y me falta el aire."
+      "evidence_quote": "No, de eso no he tenido nada, gracias a Dios."
     }
   }
 }

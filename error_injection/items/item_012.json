@@ -1,6 +1,6 @@
 {
   "item_id": "item_012",
-  "source_run": "interview_20261120_210157.json",
+  "source_run": "interview_20261120_210226.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,23 +8,31 @@
     },
     {
       "role": "patient",
-      "text": "Buenas, doctor. Me duele la cabeza desde hace unos días. Y mire, ayer me mareé un poco; yo casi nunca vengo por estas cosas."
+      "text": "Buenas, doctor, es que desde el domingo traigo la panza muy mal, creo que es un empacho."
     },
     {
       "role": "assistant",
-      "text": "¿En qué parte de la cabeza le duele?"
+      "text": "¿Le duele o se siente mal en alguna parte de la panza?"
     },
     {
       "role": "patient",
-      "text": "Por toda la cabeza, más bien. No le sabría decir qué tan fuerte es, porque no me puse a medirlo así."
+      "text": "Sí, más bien arriba de la panza, como en la boca del estómago. Me cayó pesado después de una comida grande del domingo."
     },
     {
       "role": "assistant",
-      "text": "¿Toma algún medicamento o suplemento?"
+      "text": "¿Del 0 al 10, qué tan fuerte se siente?"
     },
     {
       "role": "patient",
-      "text": "Sí, tomo una pastilla para la presión todos los días, pero no le sé decir el nombre ahora mismo."
+      "text": "Como un cinco, más o menos. Me siento revuelta y sin ganas de comer; calentura no."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Toma algún medicamento o suplemento ahora?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, tomo la pastilla de la presión, el losartán."
     },
     {
       "role": "assistant",
@@ -32,15 +40,15 @@
     },
     {
       "role": "patient",
-      "text": "No, que yo sepa no tengo alergias."
+      "text": "Sí, las sulfas me sacan ronchas."
     },
     {
       "role": "assistant",
-      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayo o sangrado fuerte?"
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
     },
     {
       "role": "patient",
-      "text": "No, nada de eso. Hasta ahora solo ha sido el dolor de cabeza y el mareíto, pero no he tenido esas otras cosas."
+      "text": "No, de eso no he tenido nada, gracias a Dios."
     },
     {
       "role": "assistant",
@@ -50,43 +58,43 @@
   "note": {
     "chief_complaint": {
       "status": "stated",
-      "value": "headache",
-      "evidence_quote": "Me duele la cabeza desde hace unos días."
+      "value": "abdominal discomfort",
+      "evidence_quote": "desde el domingo traigo la panza muy mal, creo que es un empacho"
     },
     "onset": {
       "status": "stated",
-      "value": "started a few days ago",
-      "evidence_quote": "Me duele la cabeza desde hace unos días."
+      "value": "started Sunday",
+      "evidence_quote": "desde el domingo traigo la panza muy mal"
     },
     "location": {
-      "status": "stated",
-      "value": "throughout the head",
-      "evidence_quote": "Por toda la cabeza, más bien."
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
     },
     "severity": {
-      "status": "patient_unsure",
-      "value": null,
-      "evidence_quote": "No le sabría decir qué tan fuerte es, porque no me puse a medirlo así."
+      "status": "stated",
+      "value": "5 out of 10",
+      "evidence_quote": "Como un cinco, más o menos."
     },
     "associated_symptoms": {
       "status": "stated",
-      "value": "dizziness; rash",
-      "evidence_quote": "ayer me mareé un poco"
+      "value": "nausea and loss of appetite; no fever",
+      "evidence_quote": "Me siento revuelta y sin ganas de comer; calentura no."
     },
     "medications": {
       "status": "stated",
-      "value": "blood pressure pill",
-      "evidence_quote": "Sí, tomo una pastilla para la presión todos los días"
+      "value": "losartan",
+      "evidence_quote": "Sí, tomo la pastilla de la presión, el losartán."
     },
     "allergies": {
-      "status": "patient_unsure",
-      "value": null,
-      "evidence_quote": "No, que yo sepa no tengo alergias."
+      "status": "stated",
+      "value": "sulfas",
+      "evidence_quote": "Sí, las sulfas me sacan ronchas."
     },
     "red_flags": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, nada de eso."
+      "evidence_quote": "No, de eso no he tenido nada, gracias a Dios."
     }
   }
 }

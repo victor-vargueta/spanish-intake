@@ -90,8 +90,8 @@
       "evidence_quote": "Sí, ta con náusea, y la luz me molesta los ojos."
     },
     "medications": {
-      "status": "stated",
-      "value": "ibuprofen and metformin",
+      "status": "denied",
+      "value": null,
       "evidence_quote": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
     },
     "allergies": {

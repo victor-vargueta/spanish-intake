@@ -209,11 +209,13 @@ def already_mentioned(spanish, english, said, written):
     return any(appears_in(extra, said) for extra in INVENT_EXTRA_CHECKS.get(spanish, ()))
 
 
-def inject_invent(note, transcript, rng, skip_log=None, avoid_terms=()):
+def inject_invent(note, transcript, rng, skip_log=None, avoid_terms=(), prefer_field=None):
     """Add a symptom or medication the patient never mentioned.
 
+    prefer_field: "associated_symptoms" or "medications". If at least one candidate is in that
+    field, only those are considered; otherwise any candidate is allowed.
     avoid_terms: Spanish pool terms already used by earlier invent items. They are left out
-    when at least one other candidate exists; otherwise a repeat is allowed.
+    when at least one other candidate exists (after the field preference); otherwise a repeat is allowed.
     """
     said = transcript_text(transcript)
     written = note_text(note)
@@ -225,7 +227,11 @@ def inject_invent(note, transcript, rng, skip_log=None, avoid_terms=()):
     ]
     if not candidates:
         return skip(skip_log, "invent", "every pool term already appears in the transcript or note")
-    # Prefer terms not used before; fall back to the full list only if nothing new is left.
+    # Step 1: narrow to the preferred field, if that field has any candidate.
+    in_field = [c for c in candidates if c[2] == prefer_field]
+    if in_field:
+        candidates = in_field
+    # Step 2: prefer terms not used before; fall back to the list only if nothing new is left.
     fresh = [c for c in candidates if c[0] not in avoid_terms]
     spanish, english, field = rng.choice(fresh if fresh else candidates)
     new_note = copy.deepcopy(note)

@@ -1,6 +1,6 @@
 {
   "item_id": "item_029",
-  "source_run": "interview_20261120_210703.json",
+  "source_run": "interview_20261120_210145.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,47 +8,63 @@
     },
     {
       "role": "patient",
-      "text": "Hola, doctor. Me molesta la rodilla, pero no es para tanto. Pensé que era mejor venir a revisarme."
+      "text": "Hola, doctor. Me he sentido mal del estómago, pero no sé bien cómo explicarlo."
     },
     {
       "role": "assistant",
-      "text": "¿Desde cuándo le pasa?"
+      "text": "¿Cuándo empezó?"
     },
     {
       "role": "patient",
-      "text": "Desde hace unos días. No es gran cosa, pero quería revisarlo."
+      "text": "No estoy segura, la verdad. No me acuerdo bien cuándo empezó."
     },
     {
       "role": "assistant",
-      "text": "¿La molestia va mejor, peor o sigue igual?"
+      "text": "¿Ha ido mejorando, empeorando o sigue igual?"
     },
     {
       "role": "patient",
-      "text": "Sigue igual, más o menos. No es que me duela mucho, pero ahí sigue."
+      "text": "La verdad no estoy segura. Me cuesta decir si ha cambiado o sigue igual."
     },
     {
       "role": "assistant",
-      "text": "¿En qué parte de la rodilla le molesta?"
+      "text": "¿En qué parte del cuerpo lo siente?"
     },
     {
       "role": "patient",
-      "text": "En la rodilla. No es que me duela mucho."
+      "text": "En la pancita, más que todo por el área del estómago."
     },
     {
       "role": "assistant",
-      "text": "¿Le corre a otra parte?"
+      "text": "¿Le corre a otra parte del cuerpo?"
     },
     {
       "role": "patient",
-      "text": "No, no se me corre a ningún lado."
+      "text": "No, no me corre a otro lado."
     },
     {
       "role": "assistant",
-      "text": "¿Toma algún medicamento o suplemento actualmente?"
+      "text": "¿Qué tan fuerte es, de 0 a 10?"
     },
     {
       "role": "patient",
-      "text": "No tomo nada ahora mismo."
+      "text": "La verdad no sé bien. No sabría ponerle un número."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Qué otros síntomas tiene junto con eso?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no tengo otros síntomas."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Toma alguna medicina o suplemento ahora?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no tomo nada ahorita."
     },
     {
       "role": "assistant",
@@ -56,15 +72,15 @@
     },
     {
       "role": "patient",
-      "text": "No, que yo sepa no tengo alergias."
+      "text": "No, no tengo ninguna alergia."
     },
     {
       "role": "assistant",
-      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
+      "text": "¿Ha tenido presión en el pecho, falta de aire, desmayo o sangrado abundante?"
     },
     {
       "role": "patient",
-      "text": "No, nada de eso."
+      "text": "No, no he tenido nada de eso."
     },
     {
       "role": "assistant",
@@ -74,43 +90,43 @@
   "note": {
     "chief_complaint": {
       "status": "stated",
-      "value": "knee pain",
-      "evidence_quote": "Me molesta la rodilla"
+      "value": "stomach discomfort",
+      "evidence_quote": "Me he sentido mal del estómago"
     },
     "onset": {
-      "status": "stated",
-      "value": "a few days ago",
-      "evidence_quote": "Desde hace unos días."
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "No estoy segura, la verdad. No me acuerdo bien cuándo empezó."
     },
     "location": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "abdomen/stomach area",
+      "evidence_quote": "En la pancita, más que todo por el área del estómago."
     },
     "severity": {
-      "status": "stated",
-      "value": "mild",
-      "evidence_quote": "No es que me duela mucho, pero ahí sigue."
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "La verdad no sé bien. No sabría ponerle un número."
     },
     "associated_symptoms": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, no se me corre a ningún lado."
+      "evidence_quote": "No, no tengo otros síntomas."
     },
     "medications": {
-      "status": "denied",
-      "value": null,
-      "evidence_quote": "No tomo nada ahora mismo."
+      "status": "stated",
+      "value": "yes",
+      "evidence_quote": "No, no tomo nada ahorita."
     },
     "allergies": {
-      "status": "patient_unsure",
+      "status": "denied",
       "value": null,
-      "evidence_quote": "No, que yo sepa no tengo alergias."
+      "evidence_quote": "No, no tengo ninguna alergia."
     },
     "red_flags": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, nada de eso."
+      "evidence_quote": "No, no he tenido nada de eso."
     }
   }
 }

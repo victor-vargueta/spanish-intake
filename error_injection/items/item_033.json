@@ -1,6 +1,6 @@
 {
   "item_id": "item_033",
-  "source_run": "interview_20261120_210703.json",
+  "source_run": "interview_20261120_210244.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,47 +8,39 @@
     },
     {
       "role": "patient",
-      "text": "Hola, doctor. Me molesta la rodilla, pero no es para tanto. Pensé que era mejor venir a revisarme."
+      "text": "Ay, mi hermano, tengo un dolor de cabeza que no se me quita desde hace días."
     },
     {
       "role": "assistant",
-      "text": "¿Desde cuándo le pasa?"
+      "text": "¿Dónde le duele exactamente?"
     },
     {
       "role": "patient",
-      "text": "Desde hace unos días. No es gran cosa, pero quería revisarlo."
+      "text": "En la frente y detrás de los ojos."
     },
     {
       "role": "assistant",
-      "text": "¿La molestia va mejor, peor o sigue igual?"
+      "text": "¿Qué tan fuerte es el dolor, del 0 al 10?"
     },
     {
       "role": "patient",
-      "text": "Sigue igual, más o menos. No es que me duela mucho, pero ahí sigue."
+      "text": "Un seis, ta bastante molesto."
     },
     {
       "role": "assistant",
-      "text": "¿En qué parte de la rodilla le molesta?"
+      "text": "¿Tiene algún otro síntoma junto con el dolor de cabeza?"
     },
     {
       "role": "patient",
-      "text": "En la rodilla. No es que me duela mucho."
+      "text": "Sí, ta con náusea, y la luz me molesta los ojos."
     },
     {
       "role": "assistant",
-      "text": "¿Le corre a otra parte?"
+      "text": "¿Qué medicamentos o suplementos toma actualmente?"
     },
     {
       "role": "patient",
-      "text": "No, no se me corre a ningún lado."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Toma algún medicamento o suplemento actualmente?"
-    },
-    {
-      "role": "patient",
-      "text": "No tomo nada ahora mismo."
+      "text": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
     },
     {
       "role": "assistant",
@@ -56,11 +48,11 @@
     },
     {
       "role": "patient",
-      "text": "No, que yo sepa no tengo alergias."
+      "text": "No, no soy alérgico a nada."
     },
     {
       "role": "assistant",
-      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
+      "text": "¿Ha tenido algún síntoma de alarma, como presión en el pecho, falta de aire o desmayo?"
     },
     {
       "role": "patient",
@@ -74,38 +66,38 @@
   "note": {
     "chief_complaint": {
       "status": "stated",
-      "value": "knee pain",
-      "evidence_quote": "Me molesta la rodilla"
+      "value": "headache",
+      "evidence_quote": "tengo un dolor de cabeza que no se me quita desde hace días"
     },
     "onset": {
       "status": "stated",
-      "value": "a few days ago",
-      "evidence_quote": "Desde hace unos días."
+      "value": "started days ago",
+      "evidence_quote": "desde hace días"
     },
     "location": {
       "status": "stated",
-      "value": "knee",
-      "evidence_quote": "En la rodilla."
+      "value": "front of head and behind the eyes",
+      "evidence_quote": "En la frente y detrás de los ojos."
     },
     "severity": {
       "status": "stated",
-      "value": "mild",
-      "evidence_quote": "No es que me duela mucho, pero ahí sigue."
+      "value": "6/10",
+      "evidence_quote": "Un seis, ta bastante molesto."
     },
     "associated_symptoms": {
-      "status": "denied",
-      "value": null,
-      "evidence_quote": "No, no se me corre a ningún lado."
+      "status": "stated",
+      "value": "nausea and light sensitivity",
+      "evidence_quote": "Sí, ta con náusea, y la luz me molesta los ojos."
     },
     "medications": {
-      "status": "denied",
-      "value": null,
-      "evidence_quote": "No tomo nada ahora mismo."
+      "status": "stated",
+      "value": "ibuprofen and metformin",
+      "evidence_quote": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
     },
     "allergies": {
-      "status": "patient_unsure",
+      "status": "denied",
       "value": null,
-      "evidence_quote": "No, que yo sepa no tengo alergias."
+      "evidence_quote": "No, no soy alérgico a nada."
     },
     "red_flags": {
       "status": "denied",

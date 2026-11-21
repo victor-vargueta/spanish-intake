@@ -77,8 +77,8 @@
       "evidence_quote": "Como un cinco, más o menos."
     },
     "associated_symptoms": {
-      "status": "denied",
-      "value": null,
+      "status": "stated",
+      "value": "nausea and loss of appetite; no fever",
       "evidence_quote": "Me siento revuelta y sin ganas de comer; calentura no."
     },
     "medications": {
@@ -87,8 +87,8 @@
       "evidence_quote": "Sí, tomo la pastilla de la presión, el losartán."
     },
     "allergies": {
-      "status": "stated",
-      "value": "sulfas",
+      "status": "denied",
+      "value": null,
       "evidence_quote": "Sí, las sulfas me sacan ronchas."
     },
     "red_flags": {

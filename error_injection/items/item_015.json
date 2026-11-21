@@ -42,9 +42,9 @@
       "evidence_quote": null
     },
     "medications": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "acetaminophen",
+      "evidence_quote": "paracetamol"
     },
     "allergies": {
       "status": "not_asked",
@@ -52,9 +52,9 @@
       "evidence_quote": null
     },
     "red_flags": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "chest_pain",
+      "evidence_quote": "Doctor, desde ayer siento presión en el pecho y me falta el aire."
     }
   }
 }

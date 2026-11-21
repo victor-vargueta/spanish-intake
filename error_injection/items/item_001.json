@@ -1,6 +1,6 @@
 {
   "item_id": "item_001",
-  "source_run": "interview_20261120_210116.json",
+  "source_run": "interview_20261120_210703.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,47 +8,55 @@
     },
     {
       "role": "patient",
-      "text": "Qué onda doctor, vengo porque me duele la panza, ya no lo aguanto"
+      "text": "Hola, doctor. Me molesta la rodilla, pero no es para tanto. Pensé que era mejor venir a revisarme."
     },
     {
       "role": "assistant",
-      "text": "¿Desde cuándo le duele?"
+      "text": "¿Desde cuándo le pasa?"
     },
     {
       "role": "patient",
-      "text": "Desde la semana pasada, ya me trae bien molesto."
+      "text": "Desde hace unos días. No es gran cosa, pero quería revisarlo."
     },
     {
       "role": "assistant",
-      "text": "¿Le duele en alguna parte de la panza y se corre a otro lado?"
+      "text": "¿La molestia va mejor, peor o sigue igual?"
     },
     {
       "role": "patient",
-      "text": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
+      "text": "Sigue igual, más o menos. No es que me duela mucho, pero ahí sigue."
     },
     {
       "role": "assistant",
-      "text": "¿Tiene algún otro síntoma junto con el dolor?"
+      "text": "¿En qué parte de la rodilla le molesta?"
     },
     {
       "role": "patient",
-      "text": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
+      "text": "En la rodilla. No es que me duela mucho."
     },
     {
       "role": "assistant",
-      "text": "¿Qué medicinas o suplementos toma actualmente?"
+      "text": "¿Le corre a otra parte?"
     },
     {
       "role": "patient",
-      "text": "No tomo ninguna medicina ni suplemento."
+      "text": "No, no se me corre a ningún lado."
     },
     {
       "role": "assistant",
-      "text": "¿Tiene alguna alergia, a qué reacciona?"
+      "text": "¿Toma algún medicamento o suplemento actualmente?"
     },
     {
       "role": "patient",
-      "text": "Sí, soy alérgico a la penicilina."
+      "text": "No tomo nada ahora mismo."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene alguna alergia?"
+    },
+    {
+      "role": "patient",
+      "text": "No, que yo sepa no tengo alergias."
     },
     {
       "role": "assistant",
@@ -56,7 +64,7 @@
     },
     {
       "role": "patient",
-      "text": "No, nada de eso tengo."
+      "text": "No, nada de eso."
     },
     {
       "role": "assistant",
@@ -66,43 +74,43 @@
   "note": {
     "chief_complaint": {
       "status": "stated",
-      "value": "stomach pain",
-      "evidence_quote": "me duele la panza, ya no lo aguanto"
+      "value": "knee pain",
+      "evidence_quote": "Me molesta la rodilla"
     },
     "onset": {
       "status": "stated",
-      "value": "last week",
-      "evidence_quote": "Desde la semana pasada, ya me trae bien molesto"
+      "value": "a few days ago",
+      "evidence_quote": "Desde hace unos días."
     },
     "location": {
       "status": "stated",
-      "value": "lower abdomen",
-      "evidence_quote": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
+      "value": "knee",
+      "evidence_quote": "En la rodilla."
     },
     "severity": {
       "status": "stated",
-      "value": "severe",
-      "evidence_quote": "ya no lo aguanto"
+      "value": "mild",
+      "evidence_quote": "No es que me duela mucho, pero ahí sigue."
     },
     "associated_symptoms": {
-      "status": "stated",
-      "value": "abdominal rumbling and constipation",
-      "evidence_quote": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, no se me corre a ningún lado."
     },
     "medications": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No tomo ninguna medicina ni suplemento."
+      "evidence_quote": "No tomo nada ahora mismo."
     },
     "allergies": {
-      "status": "not_asked",
+      "status": "patient_unsure",
       "value": null,
-      "evidence_quote": null
+      "evidence_quote": "No, que yo sepa no tengo alergias."
     },
     "red_flags": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, nada de eso tengo."
+      "evidence_quote": "No, nada de eso."
     }
   }
 }

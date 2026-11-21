@@ -109,9 +109,9 @@
       "evidence_quote": "La verdad no sé bien. No sabría ponerle un número."
     },
     "associated_symptoms": {
-      "status": "denied",
+      "status": "not_asked",
       "value": null,
-      "evidence_quote": "No, no tengo otros síntomas."
+      "evidence_quote": null
     },
     "medications": {
       "status": "denied",

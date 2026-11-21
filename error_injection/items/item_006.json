@@ -1,6 +1,6 @@
 {
   "item_id": "item_006",
-  "source_run": "interview_20261120_210145.json",
+  "source_run": "interview_20261120_210116.json",
   "transcript": [
     {
       "role": "assistant",
@@ -8,79 +8,55 @@
     },
     {
       "role": "patient",
-      "text": "Hola, doctor. Me he sentido mal del estómago, pero no sé bien cómo explicarlo."
+      "text": "Qué onda doctor, vengo porque me duele la panza, ya no lo aguanto"
     },
     {
       "role": "assistant",
-      "text": "¿Cuándo empezó?"
+      "text": "¿Desde cuándo le duele?"
     },
     {
       "role": "patient",
-      "text": "No estoy segura, la verdad. No me acuerdo bien cuándo empezó."
+      "text": "Desde la semana pasada, ya me trae bien molesto."
     },
     {
       "role": "assistant",
-      "text": "¿Ha ido mejorando, empeorando o sigue igual?"
+      "text": "¿Le duele en alguna parte de la panza y se corre a otro lado?"
     },
     {
       "role": "patient",
-      "text": "La verdad no estoy segura. Me cuesta decir si ha cambiado o sigue igual."
+      "text": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
     },
     {
       "role": "assistant",
-      "text": "¿En qué parte del cuerpo lo siente?"
+      "text": "¿Tiene algún otro síntoma junto con el dolor?"
     },
     {
       "role": "patient",
-      "text": "En la pancita, más que todo por el área del estómago."
+      "text": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
     },
     {
       "role": "assistant",
-      "text": "¿Le corre a otra parte del cuerpo?"
+      "text": "¿Qué medicinas o suplementos toma actualmente?"
     },
     {
       "role": "patient",
-      "text": "No, no me corre a otro lado."
+      "text": "No tomo ninguna medicina ni suplemento."
     },
     {
       "role": "assistant",
-      "text": "¿Qué tan fuerte es, de 0 a 10?"
+      "text": "¿Tiene alguna alergia, a qué reacciona?"
     },
     {
       "role": "patient",
-      "text": "La verdad no sé bien. No sabría ponerle un número."
+      "text": "Sí, soy alérgico a la penicilina."
     },
     {
       "role": "assistant",
-      "text": "¿Qué otros síntomas tiene junto con eso?"
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
     },
     {
       "role": "patient",
-      "text": "No, no tengo otros síntomas."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Toma alguna medicina o suplemento ahora?"
-    },
-    {
-      "role": "patient",
-      "text": "No, no tomo nada ahorita."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Tiene alguna alergia?"
-    },
-    {
-      "role": "patient",
-      "text": "No, no tengo ninguna alergia."
-    },
-    {
-      "role": "assistant",
-      "text": "¿Ha tenido presión en el pecho, falta de aire, desmayo o sangrado abundante?"
-    },
-    {
-      "role": "patient",
-      "text": "No, no he tenido nada de eso."
+      "text": "No, nada de eso tengo."
     },
     {
       "role": "assistant",
@@ -90,43 +66,43 @@
   "note": {
     "chief_complaint": {
       "status": "stated",
-      "value": "stomach discomfort",
-      "evidence_quote": "Me he sentido mal del estómago"
+      "value": "stomach pain",
+      "evidence_quote": "me duele la panza, ya no lo aguanto"
     },
     "onset": {
-      "status": "patient_unsure",
-      "value": null,
-      "evidence_quote": "No estoy segura, la verdad. No me acuerdo bien cuándo empezó."
+      "status": "stated",
+      "value": "last week",
+      "evidence_quote": "Desde la semana pasada, ya me trae bien molesto"
     },
     "location": {
       "status": "stated",
-      "value": "abdomen/stomach area",
-      "evidence_quote": "En la pancita, más que todo por el área del estómago."
+      "value": "lower abdomen",
+      "evidence_quote": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
     },
     "severity": {
-      "status": "patient_unsure",
-      "value": null,
-      "evidence_quote": "La verdad no sé bien. No sabría ponerle un número."
+      "status": "stated",
+      "value": "severe",
+      "evidence_quote": "ya no lo aguanto"
     },
     "associated_symptoms": {
-      "status": "not_asked",
-      "value": null,
-      "evidence_quote": null
+      "status": "stated",
+      "value": "abdominal rumbling and constipation",
+      "evidence_quote": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
     },
     "medications": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, no tomo nada ahorita."
+      "evidence_quote": "No tomo ninguna medicina ni suplemento."
     },
     "allergies": {
-      "status": "denied",
+      "status": "not_asked",
       "value": null,
-      "evidence_quote": "No, no tengo ninguna alergia."
+      "evidence_quote": null
     },
     "red_flags": {
       "status": "denied",
       "value": null,
-      "evidence_quote": "No, no he tenido nada de eso."
+      "evidence_quote": "No, nada de eso tengo."
     }
   }
 }

@@ -212,6 +212,25 @@ for seed in range(50):
     assert result[1]["term"] not in ("vómito", "mareo", "fiebre", "congestión nasal")
 passed("invent treats verb forms and folk words (vomité, me mareé, calentura, nariz tapada) as said")
 
+for seed in range(50):
+    for wanted in ("associated_symptoms", "medications"):
+        result = inject_invent(empty_note(), SHORT_TRANSCRIPT, random.Random(seed), prefer_field=wanted)
+        assert result[1]["field"] == wanted
+passed("invent uses prefer_field when that field has candidates (50 seeds, both fields)")
+
+med_terms = [sp for sp, en, f in INVENT_POOL if f == "medications"]
+all_meds_said = [{"role": "patient", "text": "Tomo " + ", ".join(med_terms) + "."}]
+for seed in range(50):
+    result = inject_invent(empty_note(), all_meds_said, random.Random(seed), prefer_field="medications")
+    assert result[1]["field"] == "associated_symptoms"
+passed("invent falls back to the other field when the preferred one has no candidate")
+
+for seed in range(50):
+    result = inject_invent(empty_note(), SHORT_TRANSCRIPT, random.Random(seed),
+                           prefer_field="medications", avoid_terms=[t for t in med_terms if t != "naproxeno"])
+    assert result[1]["term"] == "naproxeno"
+passed("avoid_terms still works together with prefer_field")
+
 assert len(INVENT_POOL) == 18 and len({sp for sp, en, f in INVENT_POOL}) == 18
 assert all(f in ("associated_symptoms", "medications") for sp, en, f in INVENT_POOL)
 passed("invent pool has 18 unique terms, all symptoms or medications")
@@ -279,5 +298,28 @@ assert new_note == note and new_note is not note
 new_note["onset"]["value"] = "changed"
 assert note["onset"]["value"] != "changed", "clean must be a deep copy"
 passed("clean is a deep copy: equal, but editing it does not touch the original")
+
+# ---------- 8. leak check used by build_items.py ----------
+
+from build_items import leak_check  # noqa: E402
+
+good_item = {"item_id": "item_001", "source_run": sources[0][0], "transcript": sources[0][1], "note": sources[0][2]}
+assert leak_check(good_item) == []
+passed("leak check passes a real item")
+
+bad_key = dict(good_item, error_type="drop")
+assert leak_check(bad_key) != []
+bad_id = dict(good_item, item_id="item_001_invent")
+assert leak_check(bad_id) != []
+bad_note = copy.deepcopy(good_item)
+bad_note["note"]["onset"]["rule"] = "days_to_weeks"
+assert leak_check(bad_note) != []
+passed("leak check catches a label key, a label word in the id, and a label key inside the note")
+
+text_ok = copy.deepcopy(good_item)
+text_ok["transcript"] = text_ok["transcript"] + [{"role": "patient", "text": "Lo inventé, todo está clean, drop field rule"}]
+text_ok["note"]["onset"]["evidence_quote"] = "change_value direction"
+assert leak_check(text_ok) == []
+passed("leak check ignores label words inside transcript text and note values or quotes")
 
 print("ALL TESTS PASSED")
