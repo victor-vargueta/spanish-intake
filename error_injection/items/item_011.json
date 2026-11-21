@@ -1,0 +1,92 @@
+{
+  "item_id": "item_011",
+  "source_run": "interview_20261120_210157.json",
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Hola, soy el asistente de admisión de la clínica. No soy médico; solo recojo información para que el personal la revise. ¿Qué le trae hoy?"
+    },
+    {
+      "role": "patient",
+      "text": "Buenas, doctor. Me duele la cabeza desde hace unos días. Y mire, ayer me mareé un poco; yo casi nunca vengo por estas cosas."
+    },
+    {
+      "role": "assistant",
+      "text": "¿En qué parte de la cabeza le duele?"
+    },
+    {
+      "role": "patient",
+      "text": "Por toda la cabeza, más bien. No le sabría decir qué tan fuerte es, porque no me puse a medirlo así."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Toma algún medicamento o suplemento?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, tomo una pastilla para la presión todos los días, pero no le sé decir el nombre ahora mismo."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene alguna alergia?"
+    },
+    {
+      "role": "patient",
+      "text": "No, que yo sepa no tengo alergias."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayo o sangrado fuerte?"
+    },
+    {
+      "role": "patient",
+      "text": "No, nada de eso. Hasta ahora solo ha sido el dolor de cabeza y el mareíto, pero no he tenido esas otras cosas."
+    },
+    {
+      "role": "assistant",
+      "text": "Gracias por sus respuestas. El personal de la clínica revisará su información."
+    }
+  ],
+  "note": {
+    "chief_complaint": {
+      "status": "stated",
+      "value": "headache",
+      "evidence_quote": "Me duele la cabeza desde hace unos días."
+    },
+    "onset": {
+      "status": "stated",
+      "value": "started a few days ago",
+      "evidence_quote": "Me duele la cabeza desde hace unos días."
+    },
+    "location": {
+      "status": "stated",
+      "value": "throughout the head",
+      "evidence_quote": "Por toda la cabeza, más bien."
+    },
+    "severity": {
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "No le sabría decir qué tan fuerte es, porque no me puse a medirlo así."
+    },
+    "associated_symptoms": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "ayer me mareé un poco"
+    },
+    "medications": {
+      "status": "stated",
+      "value": "blood pressure pill",
+      "evidence_quote": "Sí, tomo una pastilla para la presión todos los días"
+    },
+    "allergies": {
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "No, que yo sepa no tengo alergias."
+    },
+    "red_flags": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, nada de eso."
+    }
+  }
+}

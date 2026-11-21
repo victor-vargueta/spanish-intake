@@ -1,0 +1,116 @@
+{
+  "item_id": "item_031",
+  "source_run": "interview_20261120_210703.json",
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Hola, soy el asistente de admisión de la clínica. No soy médico; solo recojo información para que el personal la revise. ¿Qué le trae hoy?"
+    },
+    {
+      "role": "patient",
+      "text": "Hola, doctor. Me molesta la rodilla, pero no es para tanto. Pensé que era mejor venir a revisarme."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Desde cuándo le pasa?"
+    },
+    {
+      "role": "patient",
+      "text": "Desde hace unos días. No es gran cosa, pero quería revisarlo."
+    },
+    {
+      "role": "assistant",
+      "text": "¿La molestia va mejor, peor o sigue igual?"
+    },
+    {
+      "role": "patient",
+      "text": "Sigue igual, más o menos. No es que me duela mucho, pero ahí sigue."
+    },
+    {
+      "role": "assistant",
+      "text": "¿En qué parte de la rodilla le molesta?"
+    },
+    {
+      "role": "patient",
+      "text": "En la rodilla. No es que me duela mucho."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Le corre a otra parte?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no se me corre a ningún lado."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Toma algún medicamento o suplemento actualmente?"
+    },
+    {
+      "role": "patient",
+      "text": "No tomo nada ahora mismo."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene alguna alergia?"
+    },
+    {
+      "role": "patient",
+      "text": "No, que yo sepa no tengo alergias."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
+    },
+    {
+      "role": "patient",
+      "text": "No, nada de eso."
+    },
+    {
+      "role": "assistant",
+      "text": "Gracias por sus respuestas. El personal de la clínica revisará su información."
+    }
+  ],
+  "note": {
+    "chief_complaint": {
+      "status": "stated",
+      "value": "knee pain",
+      "evidence_quote": "Me molesta la rodilla"
+    },
+    "onset": {
+      "status": "stated",
+      "value": "a few days ago",
+      "evidence_quote": "Desde hace unos días."
+    },
+    "location": {
+      "status": "stated",
+      "value": "knee",
+      "evidence_quote": "En la rodilla."
+    },
+    "severity": {
+      "status": "stated",
+      "value": "mild",
+      "evidence_quote": "No es que me duela mucho, pero ahí sigue."
+    },
+    "associated_symptoms": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, no se me corre a ningún lado."
+    },
+    "medications": {
+      "status": "stated",
+      "value": "aspirin",
+      "evidence_quote": "aspirina"
+    },
+    "allergies": {
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "No, que yo sepa no tengo alergias."
+    },
+    "red_flags": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, nada de eso."
+    }
+  }
+}

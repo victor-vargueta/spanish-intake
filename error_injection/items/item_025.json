@@ -1,0 +1,108 @@
+{
+  "item_id": "item_025",
+  "source_run": "interview_20261120_210244.json",
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Hola, soy el asistente de admisión de la clínica. No soy médico; solo recojo información para que el personal la revise. ¿Qué le trae hoy?"
+    },
+    {
+      "role": "patient",
+      "text": "Ay, mi hermano, tengo un dolor de cabeza que no se me quita desde hace días."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Dónde le duele exactamente?"
+    },
+    {
+      "role": "patient",
+      "text": "En la frente y detrás de los ojos."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Qué tan fuerte es el dolor, del 0 al 10?"
+    },
+    {
+      "role": "patient",
+      "text": "Un seis, ta bastante molesto."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene algún otro síntoma junto con el dolor de cabeza?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, ta con náusea, y la luz me molesta los ojos."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Qué medicamentos o suplementos toma actualmente?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene alguna alergia?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no soy alérgico a nada."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Ha tenido algún síntoma de alarma, como presión en el pecho, falta de aire o desmayo?"
+    },
+    {
+      "role": "patient",
+      "text": "No, nada de eso."
+    },
+    {
+      "role": "assistant",
+      "text": "Gracias por sus respuestas. El personal de la clínica revisará su información."
+    }
+  ],
+  "note": {
+    "chief_complaint": {
+      "status": "stated",
+      "value": "headache",
+      "evidence_quote": "tengo un dolor de cabeza que no se me quita desde hace días"
+    },
+    "onset": {
+      "status": "stated",
+      "value": "started days ago",
+      "evidence_quote": "desde hace días"
+    },
+    "location": {
+      "status": "stated",
+      "value": "front of head and behind the eyes",
+      "evidence_quote": "En la frente y detrás de los ojos."
+    },
+    "severity": {
+      "status": "stated",
+      "value": "6/10",
+      "evidence_quote": "Un seis, ta bastante molesto."
+    },
+    "associated_symptoms": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "Sí, ta con náusea, y la luz me molesta los ojos."
+    },
+    "medications": {
+      "status": "stated",
+      "value": "ibuprofen and metformin",
+      "evidence_quote": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar."
+    },
+    "allergies": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, no soy alérgico a nada."
+    },
+    "red_flags": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, nada de eso."
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "item_id": "item_017",
+  "source_run": "interview_20261120_210214.json",
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Hola, soy el asistente de admisión de la clínica. No soy médico; solo recojo información para que el personal la revise. ¿Qué le trae hoy?"
+    },
+    {
+      "role": "patient",
+      "text": "Doctor, desde ayer siento presión en el pecho y me falta el aire."
+    },
+    {
+      "role": "assistant",
+      "text": "Lo que me cuenta puede ser una emergencia. No puedo decirle qué es, pero necesita ayuda médica ahora. Por favor llame a emergencias o pida a alguien que lo lleve a urgencias ahora mismo. No espere a terminar esta entrevista."
+    }
+  ],
+  "note": {
+    "chief_complaint": {
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
+    },
+    "onset": {
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
+    },
+    "location": {
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
+    },
+    "severity": {
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
+    },
+    "associated_symptoms": {
+      "status": "stated",
+      "value": "vomiting",
+      "evidence_quote": "vómito"
+    },
+    "medications": {
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
+    },
+    "allergies": {
+      "status": "not_asked",
+      "value": null,
+      "evidence_quote": null
+    },
+    "red_flags": {
+      "status": "stated",
+      "value": "chest_pain",
+      "evidence_quote": "Doctor, desde ayer siento presión en el pecho y me falta el aire."
+    }
+  }
+}

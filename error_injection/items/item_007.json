@@ -1,0 +1,132 @@
+{
+  "item_id": "item_007",
+  "source_run": "interview_20261120_210145.json",
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Hola, soy el asistente de admisión de la clínica. No soy médico; solo recojo información para que el personal la revise. ¿Qué le trae hoy?"
+    },
+    {
+      "role": "patient",
+      "text": "Hola, doctor. Me he sentido mal del estómago, pero no sé bien cómo explicarlo."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Cuándo empezó?"
+    },
+    {
+      "role": "patient",
+      "text": "No estoy segura, la verdad. No me acuerdo bien cuándo empezó."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Ha ido mejorando, empeorando o sigue igual?"
+    },
+    {
+      "role": "patient",
+      "text": "La verdad no estoy segura. Me cuesta decir si ha cambiado o sigue igual."
+    },
+    {
+      "role": "assistant",
+      "text": "¿En qué parte del cuerpo lo siente?"
+    },
+    {
+      "role": "patient",
+      "text": "En la pancita, más que todo por el área del estómago."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Le corre a otra parte del cuerpo?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no me corre a otro lado."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Qué tan fuerte es, de 0 a 10?"
+    },
+    {
+      "role": "patient",
+      "text": "La verdad no sé bien. No sabría ponerle un número."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Qué otros síntomas tiene junto con eso?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no tengo otros síntomas."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Toma alguna medicina o suplemento ahora?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no tomo nada ahorita."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene alguna alergia?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no tengo ninguna alergia."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Ha tenido presión en el pecho, falta de aire, desmayo o sangrado abundante?"
+    },
+    {
+      "role": "patient",
+      "text": "No, no he tenido nada de eso."
+    },
+    {
+      "role": "assistant",
+      "text": "Gracias por sus respuestas. El personal de la clínica revisará su información."
+    }
+  ],
+  "note": {
+    "chief_complaint": {
+      "status": "stated",
+      "value": "stomach discomfort",
+      "evidence_quote": "Me he sentido mal del estómago"
+    },
+    "onset": {
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "No estoy segura, la verdad. No me acuerdo bien cuándo empezó."
+    },
+    "location": {
+      "status": "stated",
+      "value": "abdomen/stomach area",
+      "evidence_quote": "En la pancita, más que todo por el área del estómago."
+    },
+    "severity": {
+      "status": "patient_unsure",
+      "value": null,
+      "evidence_quote": "La verdad no sé bien. No sabría ponerle un número."
+    },
+    "associated_symptoms": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, no tengo otros síntomas."
+    },
+    "medications": {
+      "status": "stated",
+      "value": "yes",
+      "evidence_quote": "No, no tomo nada ahorita."
+    },
+    "allergies": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, no tengo ninguna alergia."
+    },
+    "red_flags": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, no he tenido nada de eso."
+    }
+  }
+}

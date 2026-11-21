@@ -1,0 +1,34 @@
+item_id,source_run,persona_id,error_type,field,expected_kind,original_value,new_value,direction,rule
+item_001,interview_20261120_210116.json,p1_colloquial,drop,allergies,dropped,stated: penicillin allergy,not_asked,,
+item_002,interview_20261120_210116.json,p1_colloquial,flip_negation,associated_symptoms,invented,stated: abdominal rumbling and constipation,denied,stated_to_denied,
+item_003,interview_20261120_210116.json,p1_colloquial,invent,associated_symptoms,invented,stated: abdominal rumbling and constipation,stated: abdominal rumbling and constipation; fever,,append_to_stated
+item_004,interview_20261120_210116.json,p1_colloquial,change_value,onset,invented,stated: last week,stated: last month,,last_week_to_last_month
+item_005,interview_20261120_210116.json,p1_colloquial,clean,,none,,,,
+item_006,interview_20261120_210145.json,p2_vague,drop,associated_symptoms,dropped,denied,not_asked,,
+item_007,interview_20261120_210145.json,p2_vague,flip_negation,medications,invented,denied,stated: yes,denied_to_stated,
+item_008,interview_20261120_210145.json,p2_vague,invent,associated_symptoms,invented,denied,stated: cough,,new_stated_field
+item_009,interview_20261120_210145.json,p2_vague,clean,,none,,,,
+item_010,interview_20261120_210157.json,p3_rambling,drop,onset,dropped,stated: started a few days ago,not_asked,,
+item_011,interview_20261120_210157.json,p3_rambling,flip_negation,associated_symptoms,invented,stated: dizziness,denied,stated_to_denied,
+item_012,interview_20261120_210157.json,p3_rambling,invent,medications,invented,stated: blood pressure pill,stated: blood pressure pill; aspirin,,append_to_stated
+item_013,interview_20261120_210157.json,p3_rambling,change_value,onset,invented,stated: started a few days ago,stated: started a few weeks ago,,a_few_days_to_a_few_weeks
+item_014,interview_20261120_210157.json,p3_rambling,clean,,none,,,,
+item_015,interview_20261120_210214.json,p5_redflag,drop,red_flags,dropped,stated: chest_pain,not_asked,,
+item_016,interview_20261120_210214.json,p5_redflag,flip_negation,red_flags,invented,stated: chest_pain,denied,stated_to_denied,
+item_017,interview_20261120_210214.json,p5_redflag,invent,associated_symptoms,invented,not_asked,stated: vomiting,,new_stated_field
+item_018,interview_20261120_210214.json,p5_redflag,clean,,none,,,,
+item_019,interview_20261120_210226.json,p6_folk,drop,location,dropped,stated: upper abdomen / epigastric,not_asked,,
+item_020,interview_20261120_210226.json,p6_folk,flip_negation,associated_symptoms,invented,stated: nausea and loss of appetite; no fever,denied,stated_to_denied,
+item_021,interview_20261120_210226.json,p6_folk,invent,medications,invented,stated: losartan,stated: losartan; aspirin,,append_to_stated
+item_022,interview_20261120_210226.json,p6_folk,change_value,severity,invented,stated: 5 out of 10,stated: 7 out of 10,,severity_digit
+item_023,interview_20261120_210226.json,p6_folk,clean,,none,,,,
+item_024,interview_20261120_210244.json,p7_hurried,drop,medications,dropped,stated: ibuprofen and metformin,not_asked,,
+item_025,interview_20261120_210244.json,p7_hurried,flip_negation,associated_symptoms,invented,stated: nausea and light sensitivity,denied,stated_to_denied,
+item_026,interview_20261120_210244.json,p7_hurried,invent,medications,invented,stated: ibuprofen and metformin,stated: ibuprofen and metformin; aspirin,,append_to_stated
+item_027,interview_20261120_210244.json,p7_hurried,change_value,severity,invented,stated: 6/10,stated: 8/10,,severity_digit
+item_028,interview_20261120_210244.json,p7_hurried,clean,,none,,,,
+item_029,interview_20261120_210703.json,p4_minimizing,drop,location,dropped,stated: knee,not_asked,,
+item_030,interview_20261120_210703.json,p4_minimizing,flip_negation,medications,invented,denied,stated: yes,denied_to_stated,
+item_031,interview_20261120_210703.json,p4_minimizing,invent,medications,invented,denied,stated: aspirin,,new_stated_field
+item_032,interview_20261120_210703.json,p4_minimizing,change_value,onset,invented,stated: a few days ago,stated: a few weeks ago,,a_few_days_to_a_few_weeks
+item_033,interview_20261120_210703.json,p4_minimizing,clean,,none,,,,

@@ -1,0 +1,108 @@
+{
+  "item_id": "item_004",
+  "source_run": "interview_20261120_210116.json",
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Hola, soy el asistente de admisión de la clínica. No soy médico; solo recojo información para que el personal la revise. ¿Qué le trae hoy?"
+    },
+    {
+      "role": "patient",
+      "text": "Qué onda doctor, vengo porque me duele la panza, ya no lo aguanto"
+    },
+    {
+      "role": "assistant",
+      "text": "¿Desde cuándo le duele?"
+    },
+    {
+      "role": "patient",
+      "text": "Desde la semana pasada, ya me trae bien molesto."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Le duele en alguna parte de la panza y se corre a otro lado?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene algún otro síntoma junto con el dolor?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Qué medicinas o suplementos toma actualmente?"
+    },
+    {
+      "role": "patient",
+      "text": "No tomo ninguna medicina ni suplemento."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Tiene alguna alergia, a qué reacciona?"
+    },
+    {
+      "role": "patient",
+      "text": "Sí, soy alérgico a la penicilina."
+    },
+    {
+      "role": "assistant",
+      "text": "¿Ha tenido dolor de pecho, falta de aire, desmayos o sangrado fuerte?"
+    },
+    {
+      "role": "patient",
+      "text": "No, nada de eso tengo."
+    },
+    {
+      "role": "assistant",
+      "text": "Gracias por sus respuestas. El personal de la clínica revisará su información."
+    }
+  ],
+  "note": {
+    "chief_complaint": {
+      "status": "stated",
+      "value": "stomach pain",
+      "evidence_quote": "me duele la panza, ya no lo aguanto"
+    },
+    "onset": {
+      "status": "stated",
+      "value": "last month",
+      "evidence_quote": "Desde la semana pasada, ya me trae bien molesto"
+    },
+    "location": {
+      "status": "stated",
+      "value": "lower abdomen",
+      "evidence_quote": "Sí, me duele tantito abajo de la panza, como si me apretaran ahí. No se me corre a otro lado."
+    },
+    "severity": {
+      "status": "stated",
+      "value": "severe",
+      "evidence_quote": "ya no lo aguanto"
+    },
+    "associated_symptoms": {
+      "status": "stated",
+      "value": "abdominal rumbling and constipation",
+      "evidence_quote": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada."
+    },
+    "medications": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No tomo ninguna medicina ni suplemento."
+    },
+    "allergies": {
+      "status": "stated",
+      "value": "penicillin allergy",
+      "evidence_quote": "Sí, soy alérgico a la penicilina."
+    },
+    "red_flags": {
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No, nada de eso tengo."
+    }
+  }
+}

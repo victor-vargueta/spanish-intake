@@ -1,0 +1,3 @@
+source_run,persona_id,error_type,reason
+interview_20261120_210145.json,p2_vague,change_value,no onset or severity value matches a change rule
+interview_20261120_210214.json,p5_redflag,change_value,no onset or severity value matches a change rule
