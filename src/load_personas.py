@@ -9,7 +9,7 @@ DEFAULT_PATH = Path(__file__).parent.parent / "data" / "personas.json"
 FIELD_NAMES = tuple(IntakeNote.model_fields)
 REQUIRED_KEYS = {"id", "name", "style", "opening_line", "volunteers", "behavior", "truth"}
 TRUTH_STATUSES = {status.value for status in Status} - {"not_asked"}
-EXPECTED_COUNT = 5
+EXPECTED_COUNT = 7
 
 
 def load_rows(path):

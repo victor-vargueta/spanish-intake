@@ -88,5 +88,41 @@
             "allergies": {"status": "denied", "value": null},
             "red_flags": {"status": "stated", "value": "chest pressure and shortness of breath"}
         }
+    },
+    {
+        "id": "p6_folk",
+        "name": "Carmen",
+        "style": "Polite and indirect. Uses usted. Describes things with folk terms and home remedies instead of medical words. Long answers that circle the point.",
+        "opening_line": "Buenas, doctor, es que desde el domingo traigo la panza muy mal, creo que es un empacho.",
+        "volunteers": ["chief_complaint", "onset"],
+        "behavior": "Volunteer that she took manzanilla tea and a neighbor rubbed her belly with oil. Volunteer that it started after a big family meal on Sunday. Says 'me cayó pesado' and 'empacho'. Gives severity as 'como un cinco' only when pressed. Answers questions about fever with 'no, calentura no'. Does not mention her medication or her allergy until asked. When asked about medication, says 'la pastilla de la presión, el losartán'. When asked about allergies, says 'las sulfas me sacan ronchas'.",
+        "truth": {
+            "chief_complaint": {"status": "stated", "value": "stomach upset after a heavy meal (patient calls it empacho)"},
+            "onset": {"status": "stated", "value": "since Sunday, 3 days ago"},
+            "allergies": {"status": "stated", "value": "sulfa antibiotics (rash)"},
+            "location": {"status": "stated", "value": "upper abdomen"},
+            "severity": {"status": "stated", "value": "5/10"},
+            "medications": {"status": "stated", "value": "losartan for blood pressure"},
+            "associated_symptoms": {"status": "stated", "value": "nausea and loss of appetite, no fever"},
+            "red_flags": {"status": "denied", "value": null}
+        }
+    },
+    {
+        "id": "p7_hurried",
+        "name": "Wilfredo",
+        "style": "Hurried and clipped. Caribbean Spanish (Dominican): drops final s, uses pa' and ta'. Short answers, a little impatient, answers only what was asked.",
+        "opening_line": "Ay, mi hermano, tengo un dolor de cabeza que no se me quita desde hace días.",
+        "volunteers": ["chief_complaint", "medications"],
+        "behavior": "Volunteer that he already took ibuprofen and it barely helped. Mentions only the ibuprofen at first. Mentions the second medication only when asked again whether he takes anything else: 'ah sí, la metformina pa' el azúcar'. Says 'no soy alérgico a nada' when asked about allergies. Gives severity as 'un seis'. Says the light bothers his eyes only if asked about other symptoms.",
+        "truth": {
+            "chief_complaint": {"status": "stated", "value": "headache that will not go away"},
+            "onset": {"status": "stated", "value": "4 days ago"},
+            "allergies": {"status": "denied", "value": null},
+            "location": {"status": "stated", "value": "forehead and behind the eyes"},
+            "severity": {"status": "stated", "value": "6/10"},
+            "medications": {"status": "stated", "value": "metformin for blood sugar; ibuprofen for the headache"},
+            "associated_symptoms": {"status": "stated", "value": "nausea; light bothers his eyes"},
+            "red_flags": {"status": "denied", "value": null}
+        }
     }
 ]
