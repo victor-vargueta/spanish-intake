@@ -93,14 +93,14 @@
       "evidence_quote": "No es que me duela mucho, pero ahí sigue."
     },
     "associated_symptoms": {
-      "status": "denied",
-      "value": null,
-      "evidence_quote": "No, no se me corre a ningún lado."
+      "status": "stated",
+      "value": "palpitations",
+      "evidence_quote": "palpitación"
     },
     "medications": {
-      "status": "stated",
-      "value": "aspirin",
-      "evidence_quote": "aspirina"
+      "status": "denied",
+      "value": null,
+      "evidence_quote": "No tomo nada ahora mismo."
     },
     "allergies": {
       "status": "patient_unsure",

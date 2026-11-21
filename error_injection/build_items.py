@@ -55,6 +55,9 @@ def main():
     rng = random.Random(SEED)  # one generator for the whole build, so the set is reproducible
     manifest_rows = []
     skip_rows = []
+    used_terms = []    # Spanish terms already planted by earlier invent items
+    invent_rows = []   # for the console table at the end
+    repeats = []       # invent items that had to reuse a term
     counter = 0
 
     for source_run, persona_id, record in load_sources():
@@ -62,7 +65,11 @@ def main():
         note = record["note"]
         for error_type, injector in INJECTORS:
             skip_log = []
-            result = injector(note, transcript, rng, skip_log)
+            if error_type == "invent":
+                # Steer invent away from terms used on earlier notes, for more variety.
+                result = injector(note, transcript, rng, skip_log, avoid_terms=used_terms)
+            else:
+                result = injector(note, transcript, rng, skip_log)
             if result is None:
                 skip_rows.append({"source_run": source_run, "persona_id": persona_id,
                                   "error_type": error_type, "reason": skip_log[0]["reason"]})
@@ -71,6 +78,12 @@ def main():
             IntakeNote.model_validate(new_note)  # double check: never save a broken note
             counter += 1
             item_id = "item_%03d" % counter  # neutral id: says nothing about the planted error
+            if error_type == "invent":
+                term = info.pop("term")  # tracked here, not written to the manifest
+                if term in used_terms:
+                    repeats.append(item_id + " reused '" + term + "' (no unused term was left for this note)")
+                used_terms.append(term)
+                invent_rows.append((item_id, persona_id, info["field"], term, info["rule"]))
             item = {"item_id": item_id, "source_run": source_run, "transcript": transcript, "note": new_note}
             with open(os.path.join(ITEMS_DIR, item_id + ".json"), "w", encoding="utf-8") as f:
                 json.dump(item, f, ensure_ascii=False, indent=2)
@@ -93,6 +106,13 @@ def main():
     print("skips:", len(skip_rows))
     for row in skip_rows:
         print("  %s (%s) %s: %s" % (row["persona_id"], row["source_run"], row["error_type"], row["reason"]))
+    print("invent items:")
+    print("  %-9s %-14s %-20s %-18s %s" % ("item_id", "persona", "field", "term", "rule"))
+    for row in invent_rows:
+        print("  %-9s %-14s %-20s %-18s %s" % row)
+    print("invent term repeats:", len(repeats))
+    for line in repeats:
+        print("  " + line)
     return 0
 
 

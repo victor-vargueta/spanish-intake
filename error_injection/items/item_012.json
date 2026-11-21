@@ -70,12 +70,12 @@
     },
     "associated_symptoms": {
       "status": "stated",
-      "value": "dizziness",
+      "value": "dizziness; rash",
       "evidence_quote": "ayer me mareé un poco"
     },
     "medications": {
       "status": "stated",
-      "value": "blood pressure pill; aspirin",
+      "value": "blood pressure pill",
       "evidence_quote": "Sí, tomo una pastilla para la presión todos los días"
     },
     "allergies": {

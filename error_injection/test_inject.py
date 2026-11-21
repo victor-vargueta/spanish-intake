@@ -13,7 +13,7 @@ import inject
 from inject import (
     INJECTORS, FIELD_NAMES, FLIP_FIELDS, INVENT_POOL, IntakeNote,
     inject_drop, inject_flip_negation, inject_invent, inject_change_value, make_clean,
-    appears_in, change_options,
+    appears_in, already_mentioned, change_options,
 )
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -175,12 +175,46 @@ for run_name, transcript, note in sources:
     result = inject_invent(note, transcript, random.Random(42))
     assert result is not None
     new_note, info = result
-    # Find which pool term was used and confirm the patient never said it.
-    used = [spanish for spanish, english, field in INVENT_POOL if english in info["new_value"] and field == info["field"]]
-    assert used, "could not find the invented term"
+    # Confirm the patient never said the planted term (or any of its extra forms).
     said = " ".join(item["text"] for item in transcript)
-    assert not appears_in(used[0], said), used[0] + " is in the transcript of " + run_name
+    english = [en for sp, en, f in INVENT_POOL if sp == info["term"]][0]
+    assert not already_mentioned(info["term"], english, said, ""), info["term"] + " is in the transcript of " + run_name
+    assert english in info["new_value"]
 passed("invent never inserts a term that appears in the transcript (all 7 notes)")
+
+# Defaults behave as before: passing no avoid_terms equals passing an empty one.
+for run_name, transcript, note in sources:
+    assert inject_invent(note, transcript, random.Random(42)) == inject_invent(note, transcript, random.Random(42), avoid_terms=())
+passed("invent with default avoid_terms gives the same result as an empty list")
+
+note = empty_note()
+all_terms = [sp for sp, en, f in INVENT_POOL]
+new_note, info = inject_invent(note, SHORT_TRANSCRIPT, random.Random(42), avoid_terms=[t for t in all_terms if t != "loratadina"])
+assert info["term"] == "loratadina" and new_note["medications"]["value"] == "loratadine"
+passed("invent avoids used terms when another candidate exists")
+
+new_note, info = inject_invent(note, SHORT_TRANSCRIPT, random.Random(42), avoid_terms=all_terms)
+assert info["term"] in all_terms
+IntakeNote.model_validate(new_note)
+passed("invent allows a repeat when every candidate was already used")
+
+for seed in range(50):
+    result = inject_invent(note, SHORT_TRANSCRIPT, random.Random(seed), avoid_terms=["fiebre", "tos"])
+    assert result[1]["term"] not in ("fiebre", "tos")
+passed("invent never picks an avoided term while fresh ones remain (50 seeds)")
+
+said_forms = [{"role": "patient", "text": "Ayer vomité y me mareé, ando con calentura y la nariz tapada."}]
+for term in ("vómito", "mareo", "fiebre", "congestión nasal"):
+    english = [en for sp, en, f in INVENT_POOL if sp == term][0]
+    assert already_mentioned(term, english, said_forms[0]["text"], "")
+for seed in range(50):
+    result = inject_invent(empty_note(), said_forms, random.Random(seed))
+    assert result[1]["term"] not in ("vómito", "mareo", "fiebre", "congestión nasal")
+passed("invent treats verb forms and folk words (vomité, me mareé, calentura, nariz tapada) as said")
+
+assert len(INVENT_POOL) == 18 and len({sp for sp, en, f in INVENT_POOL}) == 18
+assert all(f in ("associated_symptoms", "medications") for sp, en, f in INVENT_POOL)
+passed("invent pool has 18 unique terms, all symptoms or medications")
 
 note = empty_note()
 note["associated_symptoms"] = stated("nausea", "tengo náuseas")

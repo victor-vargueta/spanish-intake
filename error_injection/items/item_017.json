@@ -38,8 +38,8 @@
     },
     "associated_symptoms": {
       "status": "stated",
-      "value": "vomiting",
-      "evidence_quote": "vómito"
+      "value": "cough",
+      "evidence_quote": "tos"
     },
     "medications": {
       "status": "not_asked",

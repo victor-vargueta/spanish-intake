@@ -57,7 +57,30 @@ INVENT_POOL = (
     ("omeprazol", "omeprazole", "medications"),
     ("paracetamol", "acetaminophen", "medications"),
     ("aspirina", "aspirin", "medications"),
+    # Added in 19a follow-up for more variety. Singular forms, so the word-start check also catches plurals.
+    ("mareo", "dizziness", "associated_symptoms"),
+    ("náusea", "nausea", "associated_symptoms"),
+    ("sarpullido", "rash", "associated_symptoms"),
+    ("congestión nasal", "nasal congestion", "associated_symptoms"),
+    ("palpitación", "palpitations", "associated_symptoms"),
+    ("naproxeno", "naproxen", "medications"),
+    ("amoxicilina", "amoxicillin", "medications"),
+    ("loratadina", "loratadine", "medications"),
 )
+
+# Other ways a patient may say a pool term that the word-start check would miss
+# (verb forms, folk words). If any of these appears in the transcript, the term is treated as said.
+INVENT_EXTRA_CHECKS = {
+    "vómito": ("vomit",),                       # vomité, vomitar
+    "mareo": ("mare",),                         # me mareé, mareado, mareada
+    "náusea": ("nause", "asco", "revuelt"),      # nauseoso, me da asco, estómago revuelto
+    "fiebre": ("calentura", "febril"),
+    "tos": ("tosiendo", "toser"),
+    "congestión nasal": ("congestion", "nariz tapada", "congestionad"),
+    "palpitación": ("palpit",),
+    "escalofríos": ("escalofri",),
+    "sarpullido": ("ronchas", "salpullido"),
+}
 
 # change_value: fields we may touch, and the word swaps we allow, tried in this order.
 # Longer phrases come first so "a few days" becomes "a few weeks" (not caught by plain "days").
@@ -179,19 +202,32 @@ def inject_flip_negation(note, transcript, rng, skip_log=None):
     return new_note, make_info("flip_negation", field, note[field], new_note[field], direction=direction)
 
 
-def inject_invent(note, transcript, rng, skip_log=None):
-    """Add a symptom or medication the patient never mentioned."""
+def already_mentioned(spanish, english, said, written):
+    """True if this pool term (or one of its extra forms) is in the transcript, or the term is in the note."""
+    if appears_in(spanish, said) or appears_in(spanish, written) or appears_in(english, written):
+        return True
+    return any(appears_in(extra, said) for extra in INVENT_EXTRA_CHECKS.get(spanish, ()))
+
+
+def inject_invent(note, transcript, rng, skip_log=None, avoid_terms=()):
+    """Add a symptom or medication the patient never mentioned.
+
+    avoid_terms: Spanish pool terms already used by earlier invent items. They are left out
+    when at least one other candidate exists; otherwise a repeat is allowed.
+    """
     said = transcript_text(transcript)
     written = note_text(note)
-    # Keep only terms that appear nowhere in the transcript (Spanish) and nowhere in the note (either language).
+    # Keep only terms that appear nowhere in the transcript and nowhere in the note.
     candidates = [
         (spanish, english, field)
         for spanish, english, field in INVENT_POOL
-        if not appears_in(spanish, said) and not appears_in(spanish, written) and not appears_in(english, written)
+        if not already_mentioned(spanish, english, said, written)
     ]
     if not candidates:
         return skip(skip_log, "invent", "every pool term already appears in the transcript or note")
-    spanish, english, field = rng.choice(candidates)
+    # Prefer terms not used before; fall back to the full list only if nothing new is left.
+    fresh = [c for c in candidates if c[0] not in avoid_terms]
+    spanish, english, field = rng.choice(fresh if fresh else candidates)
     new_note = copy.deepcopy(note)
     if note[field]["status"] == "stated":
         # Field already has content: tack the invented item onto the value, quote unchanged.
@@ -202,7 +238,9 @@ def inject_invent(note, transcript, rng, skip_log=None):
         new_note[field] = {"status": "stated", "value": english, "evidence_quote": spanish}
         rule = "new_stated_field"
     validate(new_note)
-    return new_note, make_info("invent", field, note[field], new_note[field], rule=rule)
+    info = make_info("invent", field, note[field], new_note[field], rule=rule)
+    info["term"] = spanish  # lets the build script track used terms (not a manifest column)
+    return new_note, info
 
 
 def change_options(value):

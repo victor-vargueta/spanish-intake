@@ -110,8 +110,8 @@
     },
     "associated_symptoms": {
       "status": "stated",
-      "value": "cough",
-      "evidence_quote": "tos"
+      "value": "sore throat",
+      "evidence_quote": "dolor de garganta"
     },
     "medications": {
       "status": "denied",

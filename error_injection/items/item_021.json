@@ -78,12 +78,12 @@
     },
     "associated_symptoms": {
       "status": "stated",
-      "value": "nausea and loss of appetite; no fever",
+      "value": "nausea and loss of appetite; no fever; nasal congestion",
       "evidence_quote": "Me siento revuelta y sin ganas de comer; calentura no."
     },
     "medications": {
       "status": "stated",
-      "value": "losartan; aspirin",
+      "value": "losartan",
       "evidence_quote": "Sí, tomo la pastilla de la presión, el losartán."
     },
     "allergies": {
