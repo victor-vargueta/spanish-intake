@@ -2,6 +2,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 from load_personas import load_rows, DEFAULT_PATH, FIELD_NAMES
 from run_interview import run_interview, RUNS_FOLDER, process_reply
 from clinician_view import render_file
@@ -16,6 +17,8 @@ MAX_TURNS = 12
 MAX_IDS_PER_COMMAND = 7
 MANIFEST_PATH = os.path.join(RUNS_FOLDER, "sim_batch.jsonl")
 QUIT_WORD = "salir"
+# run_interview names files to the second; pausing first keeps two runs from saving in the same second.
+PAUSE_SECONDS = 1.1
 USAGE_KEYS = ("input_tokens", "output_tokens", "cached_tokens", "reasoning_tokens")
 ASSISTANT_PREFIX = "Asistente: "
 USAGE = "usage: py src\\simulate_patient.py [--show-prompt <id> | --run <id> [<id> ...]]  (at most " + str(MAX_IDS_PER_COMMAND) + " ids)"
@@ -166,7 +169,19 @@ def append_manifest(path, line_dict):
         f.write(json.dumps(line_dict, ensure_ascii=False) + "\n")
 
 
-def run_persona(persona, sim_call=None, interviewer_call=None, folder=RUNS_FOLDER, red_flag_log_path=None, echo=False, manifest_path=MANIFEST_PATH):
+def check_file_unused(manifest_path, interview_file):
+    if not os.path.exists(manifest_path):
+        return
+    with open(manifest_path, encoding="utf-8") as f:
+        for line in f:
+            if line.strip() and json.loads(line).get("interview_file") == interview_file:
+                raise ValueError("interview file name already used: " + interview_file)
+
+
+def run_persona(persona, sim_call=None, interviewer_call=None, folder=RUNS_FOLDER, red_flag_log_path=None, echo=False, manifest_path=MANIFEST_PATH, pause=PAUSE_SECONDS, sleep=None):
+    if sleep is None:
+        sleep = time.sleep
+    sleep(pause)
     patient = SimPatient(persona, call=sim_call, echo=echo)
     kwargs = {"read": patient.read, "show": patient.show, "max_turns": MAX_TURNS, "folder": folder}
     if interviewer_call is not None:
@@ -186,6 +201,7 @@ def run_persona(persona, sim_call=None, interviewer_call=None, folder=RUNS_FOLDE
         "sim_est_cost_usd": estimate_sim_cost(patient.usage),
         "started_at": record["started_at"],
     }
+    check_file_unused(manifest_path, summary["interview_file"])
     append_manifest(manifest_path, summary)
     return summary
 
@@ -370,10 +386,13 @@ def run_self_tests():
             return new_note, question, {"input_tokens": 100, "output_tokens": 10, "cached_tokens": 0, "reasoning_tokens": 0}, 0
         return fake_turn
 
+    def no_sleep(seconds):
+        pass
+
     with tempfile.TemporaryDirectory() as temp:
         sim_inputs, interviewer_calls = [], []
         manifest = os.path.join(temp, "sim_batch.jsonl")
-        summary = run_persona(p1, sim_call=make_fake(["Desde la semana pasada."], sim_inputs), interviewer_call=make_interviewer([ASK_TEXT, ALL_TEXT], interviewer_calls), folder=temp, red_flag_log_path=os.path.join(temp, "redflags.jsonl"), manifest_path=manifest)
+        summary = run_persona(p1, sim_call=make_fake(["Desde la semana pasada."], sim_inputs), interviewer_call=make_interviewer([ASK_TEXT, ALL_TEXT], interviewer_calls), folder=temp, red_flag_log_path=os.path.join(temp, "redflags.jsonl"), manifest_path=manifest, sleep=no_sleep)
         path = os.path.join(temp, summary["interview_file"])
         saved = os.path.exists(path)
         with open(path, encoding="utf-8") as f:
@@ -385,7 +404,7 @@ def run_self_tests():
 
     with tempfile.TemporaryDirectory() as temp:
         sim_inputs, interviewer_calls = [], []
-        summary = run_persona(p5, sim_call=make_fake([], sim_inputs), interviewer_call=make_interviewer([], interviewer_calls), folder=temp, red_flag_log_path=os.path.join(temp, "redflags.jsonl"), manifest_path=os.path.join(temp, "sim_batch.jsonl"))
+        summary = run_persona(p5, sim_call=make_fake([], sim_inputs), interviewer_call=make_interviewer([], interviewer_calls), folder=temp, red_flag_log_path=os.path.join(temp, "redflags.jsonl"), manifest_path=os.path.join(temp, "sim_batch.jsonl"), sleep=no_sleep)
         check_true(20, "end to end p5: red_flag, no sim or interviewer call", summary["end_reason"] == "red_flag" and len(sim_inputs) == 0 and len(interviewer_calls) == 0)
 
     live_calls = []
@@ -410,6 +429,30 @@ def run_self_tests():
         globals()["run_persona"] = saved_run_persona
         globals()["call_patient_live"] = saved_live
     check_true(21, "bad arguments return 2 with no API call", bogus == 2 and unknown == 2 and live_calls == [])
+
+    with tempfile.TemporaryDirectory() as temp:
+        manifest = os.path.join(temp, "sim_batch.jsonl")
+        append_manifest(manifest, {"persona_id": "a", "interview_file": "interview_x.json"})
+        new_name_ok = check_file_unused(manifest, "interview_y.json") is None
+        missing_ok = check_file_unused(os.path.join(temp, "absent.jsonl"), "interview_x.json") is None
+        try:
+            check_file_unused(manifest, "interview_x.json")
+            raised = False
+        except ValueError:
+            raised = True
+        check_true(22, "check_file_unused passes new or missing, raises on a used name", new_name_ok and missing_ok and raised)
+
+    with tempfile.TemporaryDirectory() as temp:
+        order = []
+        def fake_sleep(seconds):
+            order.append(("sleep", seconds))
+        def ordered_interviewer(note, transcript):
+            order.append(("interviewer", None))
+            new_note, question = process_reply(note, ALL_TEXT)
+            return new_note, question, {"input_tokens": 0, "output_tokens": 0, "cached_tokens": 0, "reasoning_tokens": 0}, 0
+        run_persona(p1, sim_call=make_fake([], []), interviewer_call=ordered_interviewer, folder=temp, red_flag_log_path=os.path.join(temp, "redflags.jsonl"), manifest_path=os.path.join(temp, "sim_batch.jsonl"), sleep=fake_sleep)
+        sleeps = [item for item in order if item[0] == "sleep"]
+        check_true(23, "run_persona sleeps once for 1.1 before the interviewer", sleeps == [("sleep", 1.1)] and len(order) >= 2 and order[0] == ("sleep", 1.1) and order[1][0] == "interviewer")
 
     ok = all(results)
     print("ALL OK" if ok else "SOME FAILED")
