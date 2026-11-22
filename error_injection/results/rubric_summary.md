@@ -46,14 +46,14 @@ Corrupted: findings on any field other than the planted one. Clean: every findin
 
 ## 6. Baseline noise and ambiguous catches
 
-Each corrupted item is compared with the clean control from the same source run. An off-target finding is 'baseline' if the control has the same (field, kind) pair, otherwise 'new'. A catch is 'ambiguous' if the control already had a finding on the planted field.
+Each corrupted item is compared with the clean control from the same source run. An off-target finding is 'baseline' if the control has the same (field, kind) pair, otherwise 'new'. A catch is 'ambiguous' if the control already had a finding on the planted field: 'same kind' when the control has a kind the judge also gave on the planted field, 'different kind' when the control's kinds there are all different.
 
-| error_type | caught_field | clean catch | ambiguous | ambiguous items | off-target baseline | off-target new |
+| error_type | caught_field | clean catch | ambiguous same kind | ambiguous different kind | off-target baseline | off-target new |
 |---|---|---|---|---|---|---|
-| drop | 7 of 7 | 6 | 1 | item_017 | 6 | 0 |
-| invent | 7 of 7 | 7 | 0 | - | 6 | 0 |
-| change_value | 5 of 5 | 5 | 0 | - | 2 | 1 |
-| flip_negation | 7 of 7 | 6 | 1 | item_008 | 6 | 0 |
+| drop | 7 of 7 | 6 | 0 | 1 (item_017) | 6 | 0 |
+| invent | 7 of 7 | 7 | 0 | 0 | 6 | 0 |
+| change_value | 5 of 5 | 5 | 0 | 0 | 2 | 1 |
+| flip_negation | 7 of 7 | 6 | 1 (item_008) | 0 | 6 | 0 |
 
 ## 7. Kind confusion on the planted field
 

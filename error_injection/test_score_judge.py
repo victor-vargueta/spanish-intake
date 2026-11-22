@@ -29,6 +29,7 @@ MANIFEST = {r["item_id"]: r for r in [
     row("miss", "run_b", "change_value", "severity", "invented"),
     row("baseline", "run_a", "drop", "location", "dropped"),
     row("ambiguous", "run_a", "flip_negation", "allergies", "invented", "stated_to_denied"),
+    row("amb_diff", "run_a", "drop", "allergies", "dropped"),
 ]}
 FINDINGS = {
     "c_a": [finding("allergies", "invented")],
@@ -38,6 +39,7 @@ FINDINGS = {
     "miss": [],
     "baseline": [finding("location", "dropped"), finding("allergies", "invented")],
     "ambiguous": [finding("allergies", "invented")],
+    "amb_diff": [finding("allergies", "dropped")],
 }
 TRANSCRIPT = [{"role": "assistant", "text": "¿Toma medicinas?"}, {"role": "patient", "text": "Tomo  OMEPRAZOL."}]
 
@@ -52,7 +54,7 @@ def build():
 def test_caught_exact():
     s = build()[0]["exact"]
     assert s["caught_field"] is True and s["caught_exact"] is True and s["kind_confusion"] is False
-    assert s["catch_label"] == "clean catch"
+    assert s["catch_label"] == "clean catch" and s["ambiguity_type"] == ""
     # severity:dropped is off target and the run A control does not have it, so it is new
     assert s["n_off_target"] == 1 and s["n_off_target_new"] == 1 and s["n_off_target_baseline"] == 0
 
@@ -74,7 +76,8 @@ def test_caught_field_only_wrong_kind():
 def test_miss():
     s = build()[0]["miss"]
     assert s["caught_field"] is False and s["caught_exact"] is False
-    assert s["catch_label"] == "" and s["n_off_target"] == 0 and s["control_id"] == "c_b"
+    assert s["catch_label"] == "" and s["ambiguity_type"] == ""
+    assert s["n_off_target"] == 0 and s["control_id"] == "c_b"
 
 
 def test_baseline_off_target():
@@ -84,9 +87,16 @@ def test_baseline_off_target():
     assert s["n_off_target_baseline"] == 1 and s["n_off_target_new"] == 0
 
 
-def test_ambiguous_catch():
+def test_ambiguous_same_kind():
+    # control c_a has allergies:invented, and the judge's catch here is also allergies:invented
     s = build()[0]["ambiguous"]
-    assert s["caught_exact"] is True and s["catch_label"] == "ambiguous"
+    assert s["caught_exact"] is True and s["catch_label"] == "ambiguous" and s["ambiguity_type"] == "same_kind"
+
+
+def test_ambiguous_different_kind():
+    # control c_a has allergies:invented, but the judge's catch here is allergies:dropped
+    s = build()[0]["amb_diff"]
+    assert s["caught_exact"] is True and s["catch_label"] == "ambiguous" and s["ambiguity_type"] == "different_kind"
 
 
 def test_clean_with_findings():
@@ -104,7 +114,8 @@ def test_summary_counts_only():
     scores = list(build()[0].values())
     text = sj.build_summary(scores, "fake")
     assert "%" not in text and "cost" not in text.lower() and "token" not in text.lower()
-    assert "| flip_negation | 1 of 1 | 0 | 1 | ambiguous |" in text
+    assert "| flip_negation | 1 of 1 | 0 | 1 (ambiguous) | 0 | 0 | 0 |" in text
+    assert "| drop | 3 of 3 | 2 | 0 | 1 (amb_diff) | 1 | 0 |" in text
     assert "| clean items with any finding | 1 of 2 |" in text
 
 

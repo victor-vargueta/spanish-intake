@@ -16,4 +16,4 @@
 ## 2026-11-22: Step 20 (judge scoring), done
 
 - `py error_injection\score_judge.py [--prompt rubric]` scores the judge results with no model calls and writes `results\<prompt>_scores.csv` and `results\<prompt>_summary.md`; offline tests are in `error_injection\test_score_judge.py`.
-- Rubric result: 26 of 26 planted errors caught with the exact kind, but 2 catches are ambiguous (item_008, item_017, whose p5_redflag clean control already flags red_flags), and 3 of 7 clean controls have findings (2 of 6 excluding p5_redflag).
+- Rubric result: 26 of 26 planted errors caught with the exact kind, but 2 catches are ambiguous because their p5_redflag clean control already flags red_flags (item_008 same kind, item_017 different kind), and 3 of 7 clean controls have findings (2 of 6 excluding p5_redflag).

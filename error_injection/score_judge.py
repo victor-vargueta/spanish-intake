@@ -31,7 +31,7 @@ CSV_COLUMNS = [
     "item_id", "persona_id", "error_type", "direction", "planted_field", "expected_kind",
     "n_findings", "findings",
     "caught_field", "caught_exact", "kinds_on_field", "kind_confusion", "n_off_target",
-    "control_id", "catch_label", "off_target_labels", "n_off_target_baseline", "n_off_target_new",
+    "control_id", "catch_label", "ambiguity_type", "off_target_labels", "n_off_target_baseline", "n_off_target_new",
     "false_positive",
     "sec_dropped_quote_found_true", "sec_dropped_quote_found_false",
     "sec_invented_quote_found_true", "sec_invented_quote_found_false",
@@ -178,13 +178,22 @@ def compare_to_control(row, findings, control_findings):
     for f in findings:
         if f["field"] != planted:
             labels.append((f["field"], f["kind"], "baseline" if (f["field"], f["kind"]) in control_pairs else "new"))
-    caught = any(f["field"] == planted for f in findings)
-    control_on_field = any(f["field"] == planted for f in control_findings)
+    caught_kinds = {f["kind"] for f in findings if f["field"] == planted}
+    control_kinds = {f["kind"] for f in control_findings if f["field"] == planted}
+    if not caught_kinds:
+        catch_label, ambiguity_type = "", ""
+    elif not control_kinds:
+        catch_label, ambiguity_type = "clean catch", ""
+    elif caught_kinds & control_kinds:
+        catch_label, ambiguity_type = "ambiguous", "same_kind"
+    else:
+        catch_label, ambiguity_type = "ambiguous", "different_kind"
     return {
         "off_target_labels": "; ".join(f"{field}:{kind}={label}" for field, kind, label in labels),
         "n_off_target_baseline": sum(1 for *_, label in labels if label == "baseline"),
         "n_off_target_new": sum(1 for *_, label in labels if label == "new"),
-        "catch_label": ("ambiguous" if control_on_field else "clean catch") if caught else "",
+        "catch_label": catch_label,
+        "ambiguity_type": ambiguity_type,
     }
 
 
@@ -262,15 +271,23 @@ def build_summary(scores, prompt):
               "", "## 6. Baseline noise and ambiguous catches", "",
               "Each corrupted item is compared with the clean control from the same source run. "
               "An off-target finding is 'baseline' if the control has the same (field, kind) pair, otherwise 'new'. "
-              "A catch is 'ambiguous' if the control already had a finding on the planted field.", "",
-              "| error_type | caught_field | clean catch | ambiguous | ambiguous items | off-target baseline | off-target new |",
+              "A catch is 'ambiguous' if the control already had a finding on the planted field: "
+              "'same kind' when the control has a kind the judge also gave on the planted field, "
+              "'different kind' when the control's kinds there are all different.", "",
+              "| error_type | caught_field | clean catch | ambiguous same kind | ambiguous different kind "
+              "| off-target baseline | off-target new |",
               "|---|---|---|---|---|---|---|"]
+
+    def count_and_ids(group, ambiguity_type):
+        ids = [s["item_id"] for s in group if s["ambiguity_type"] == ambiguity_type]
+        return f"{len(ids)} ({', '.join(ids)})" if ids else "0"
+
     for error_type in ERROR_TYPES:
         group = [s for s in corrupted if s["error_type"] == error_type]
-        ambiguous = [s["item_id"] for s in group if s["catch_label"] == "ambiguous"]
         lines.append(f"| {error_type} | {k_of_n(group, 'caught_field')} "
-                     f"| {sum(1 for s in group if s['catch_label'] == 'clean catch')} | {len(ambiguous)} "
-                     f"| {', '.join(ambiguous) or '-'} | {sum(s['n_off_target_baseline'] for s in group)} "
+                     f"| {sum(1 for s in group if s['catch_label'] == 'clean catch')} "
+                     f"| {count_and_ids(group, 'same_kind')} | {count_and_ids(group, 'different_kind')} "
+                     f"| {sum(s['n_off_target_baseline'] for s in group)} "
                      f"| {sum(s['n_off_target_new'] for s in group)} |")
     lines += ["", "## 7. Kind confusion on the planted field", "",
               "Items where the judge gave at least one kind other than the expected kind on the planted field "
@@ -301,7 +318,7 @@ def scored_table(scores):
         else:
             detail = (f"field={s['caught_field']!s:5} exact={s['caught_exact']!s:5} "
                       f"kinds_on_field=[{s['kinds_on_field']}] off_target={s['n_off_target']} "
-                      f"(baseline {s['n_off_target_baseline']}, new {s['n_off_target_new']}) {s['catch_label']}")
+                      f"(baseline {s['n_off_target_baseline']}, new {s['n_off_target_new']}) {s['catch_label']} {s['ambiguity_type']}")
         out.append(f"{s['item_id']} {s['persona_id']:14} {s['error_type']:13} {detail}")
     return out
 
@@ -366,7 +383,7 @@ def main(argv):
     for s in scores:
         if s["persona_id"] == "p5_redflag" and s["error_type"] == "drop":
             print(f"{s['item_id']}: planted field {s['planted_field']} (expected {s['expected_kind']}); "
-                  f"judge returned: {s['findings']}; catch: {s['catch_label']}; off-target: {s['off_target_labels']}")
+                  f"judge returned: {s['findings']}; catch: {s['catch_label']} {s['ambiguity_type']}; off-target: {s['off_target_labels']}")
     print(f"\nwrote {csv_path.relative_to(REPO)} and {summary_path.relative_to(REPO)}")
     return 0
 
