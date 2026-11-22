@@ -12,3 +12,8 @@
 **Frozen rule.** The item set is frozen. Never rebuild it, and never edit the items, the manifest or the skips file. (`build_items.py` refuses to run over an existing items folder.) The second judge prompt variant reuses these exact items through `py error_injection\run_judge.py --prompt <name>`, which writes to its own `results\<name>\` folder. A new prompt must first be added to `PROMPTS` in `src\judge.py`.
 
 **Next: Step 20.** Compare the results with `manifest.csv`: catch rate per error type, and false positives on the clean controls.
+
+## 2026-11-22: Step 20 (judge scoring), done
+
+- `py error_injection\score_judge.py [--prompt rubric]` scores the judge results with no model calls and writes `results\<prompt>_scores.csv` and `results\<prompt>_summary.md`; offline tests are in `error_injection\test_score_judge.py`.
+- Rubric result: 26 of 26 planted errors caught with the exact kind, but 2 catches are ambiguous (item_008, item_017, whose p5_redflag clean control already flags red_flags), and 3 of 7 clean controls have findings (2 of 6 excluding p5_redflag).
