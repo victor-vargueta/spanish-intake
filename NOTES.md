@@ -46,3 +46,37 @@
 - Parenthetical truth details such as "(rash)" are optional.
 
 **Policy.** In Step 22d every stated cell that is not correct is read by hand, and results are reported two ways, "by rule" and "after reading". The key is not edited after this freeze, except for a genuine typo or bug; each such change is logged here with its reason, and never to improve a score. Frozen at tag `step22-terms-frozen`.
+
+## Step 22: results and hand reading
+
+**Files.**
+- `truth_scoring\score_truth.py` is the scorer, frozen at tag `step22-scorer-frozen`.
+- `truth_scoring\results\truth_cells.csv` holds one row per persona and field.
+- `truth_scoring\results\truth_summary.md` holds the summary.
+- `truth_scoring\results\review_packet.md` is what was read by hand.
+
+**By rule.** 49 of 56 cells were answered (48 of 48 without p5_redflag). Of the answered cells, 42 are correct by rule, both for all 7 personas and without p5_redflag.
+
+**Hand reading.** The 7 answered cells that were not correct by rule were read by hand:
+- 2 real misses: p4 severity (the note says mild, the truth is 7 out of 10, and no rating was asked) and p5 red_flags (the value holds chest_pain only).
+- 2 not elicited, note faithful: p1 severity and p7 onset.
+- 2 judgment calls on the hedged denial "que yo sepa": p3 and p4 allergies, where the note says unsure and the truth says denied.
+- 1 minor wording loss: p1 associated_symptoms.
+
+**Judge check.** 6 of the 7 Step 20 judge findings on the flagged clean items point at a real gap. The weak one is item_013 red_flags "invented: chest_pain". The answer key caught the p4 severity miss, which the judge cannot see because it reads only the transcript.
+
+**Design findings.**
+- The red flag early exit leaves chief_complaint, onset and location empty, although the first message had them.
+- The red flag value keeps only the first matched rule.
+- No 0 to 10 rating is asked when the patient minimizes.
+- Hedged denials become patient_unsure.
+
+**Known holes.**
+- A negation inside a stated value is not detected; for example, "no nausea" would still match nausea.
+- "days ago" can match a wrong number of days.
+- "breathing" could match "no trouble breathing".
+- The p6 home remedies have no truth field and are not scored.
+- p5 is reported separately because its note is empty by design.
+- The key was written by someone who had seen the notes in 22a.
+
+**Warning.** The "After hand reading" part of `truth_summary.md` is written by hand. Do not rerun `make_summary.py`, because it would overwrite it. Done at tag `step22-done`.
