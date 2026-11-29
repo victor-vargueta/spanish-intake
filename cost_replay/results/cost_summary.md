@@ -10,7 +10,7 @@ This page shows what each of the 7 simulated interviews cost to run, and how man
 
 **Not counted.** The patient simulator is the test harness, not the product, so its tokens are left out.
 
-**Prices.** USD per 1 million tokens, from `pricing.json` (confirmed 2026-11-24, source: OpenAI pricing page):
+**Prices.** USD per 1 million tokens, from `pricing.json` (confirmed 2026-11-29, source: OpenAI pricing page):
 - Interviewer gpt-5.4-mini-2026-03-17: input 0.75, output 4.5.
 - Judge gpt-5.4-2026-03-05: input 2.5, output 15.0.
 
