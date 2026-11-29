@@ -101,3 +101,24 @@
 **Sanity check.** Turn 1 can be rebuilt exactly, because the note is empty then. Its estimate is compared with the logged input tokens; the gap is reported in `cost_summary.md`.
 
 Done at tag `step23-done`.
+
+## Step 23a: bare vs rubric, rules written before running
+
+**The two prompts.**
+- "bare" is in `PROMPTS` in `src\judge.py`. It is the one-paragraph bare instruction, followed by the rubric's own output format paragraph copied word for word. That paragraph is there so both prompts share one reply shape and the same parser.
+- Both prompts use the same model, the same structured output setting and the same call; only the system prompt differs.
+- The rubric prompt text is not changed.
+
+**Runs.**
+- The Step 20 rubric result (`error_injection\results\rubric\`) is rubric run 1.
+- The rerun of the same rubric prompt (`error_injection\results\rubric_run2\`, made with `--tag run2`) is rubric run 2.
+- The bare run is `error_injection\results\bare\`.
+- Each run judges the same 33 frozen items (tag `step19-frozen`).
+
+**Rules, fixed before any run.**
+1. Planted errors caught: an item counts when the judge has a finding on the planted field with the expected kind (`caught_exact` in `score_judge.py`). It is counted out of 26, overall and by type: drop out of 7, flip_negation out of 7, invent out of 7, change_value out of 5.
+2. Clean notes flagged: a clean item counts when it has at least one finding. It is counted out of 7, together with the total number of findings on the 7 clean items.
+3. Run to run noise: the number of the 33 items whose set of (field, kind) findings differs between rubric run 1 and rubric run 2. Quotes are ignored, and so is the order of findings.
+4. A bare vs rubric difference only counts as real if it is larger than that rubric noise. The difference is bare minus rubric run 1 on each count from rules 1 and 2. It is real only if its absolute size is larger than the noise count from rule 3; equal or smaller is not real.
+
+Frozen at tag `step23a-rules-frozen`.

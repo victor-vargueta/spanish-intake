@@ -36,7 +36,12 @@ Rules:
 
 Return only JSON in this shape: {"findings": [{"field": "chief_complaint", "kind": "dropped", "quote": "exact words"}]}. Use an empty list when there are no findings. No other text."""
 
-PROMPTS = {"rubric": JUDGE_PROMPT_RUBRIC}
+# Step 23a: the bare instruction, then the rubric's own output format paragraph word for word, so both prompts share one reply shape.
+JUDGE_PROMPT_BARE = """You are checking an intake note against the interview transcript. List every fact that is in the transcript but missing from the note (kind: dropped) and every fact that is in the note but not supported by the transcript (kind: invented). For each one give the field, the kind and a supporting quote.
+
+Return only JSON in this shape: {"findings": [{"field": "chief_complaint", "kind": "dropped", "quote": "exact words"}]}. Use an empty list when there are no findings. No other text."""
+
+PROMPTS = {"rubric": JUDGE_PROMPT_RUBRIC, "bare": JUDGE_PROMPT_BARE}
 
 
 class JudgeReplyError(Exception):
