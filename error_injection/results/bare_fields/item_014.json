@@ -1,0 +1,13 @@
+{
+  "item_id": "item_014",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "dropped",
+      "quote": "No tomo nada ahora mismo.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

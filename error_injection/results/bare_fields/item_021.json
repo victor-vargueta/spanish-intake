@@ -1,0 +1,13 @@
+{
+  "item_id": "item_021",
+  "findings": [
+    {
+      "field": "onset",
+      "kind": "invented",
+      "quote": "Desde hace unos días.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

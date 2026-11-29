@@ -1,0 +1,13 @@
+{
+  "item_id": "item_002",
+  "findings": [
+    {
+      "field": "severity",
+      "kind": "invented",
+      "quote": "Un seis, ta bastante molesto.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

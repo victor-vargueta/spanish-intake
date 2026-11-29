@@ -1,0 +1,19 @@
+{
+  "item_id": "item_007",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "Me cayó pesado después de una comida grande del domingo.",
+      "quote_found": true
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "Me siento revuelta y sin ganas de comer; calentura no.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

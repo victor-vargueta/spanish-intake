@@ -1,0 +1,13 @@
+{
+  "item_id": "item_020",
+  "findings": [
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "\"allergies\": { \"status\": \"denied\", \"value\": null",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

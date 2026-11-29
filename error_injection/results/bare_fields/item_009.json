@@ -1,0 +1,13 @@
+{
+  "item_id": "item_009",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "No, no tengo otros síntomas.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

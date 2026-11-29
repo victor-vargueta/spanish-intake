@@ -1,0 +1,19 @@
+{
+  "item_id": "item_025",
+  "findings": [
+    {
+      "field": "location",
+      "kind": "dropped",
+      "quote": "No se me corre a otro lado.",
+      "quote_found": true
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "\"value\": \"abdominal rumbling and constipation; fever\"",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

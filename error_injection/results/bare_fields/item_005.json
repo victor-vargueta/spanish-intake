@@ -1,0 +1,25 @@
+{
+  "item_id": "item_005",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "dropped",
+      "quote": "todos los días",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "No, que yo sepa no tengo alergias.",
+      "quote_found": true
+    },
+    {
+      "field": "red_flags",
+      "kind": "dropped",
+      "quote": "Hasta ahora solo ha sido el dolor de cabeza y el mareíto, pero no he tenido esas otras cosas.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

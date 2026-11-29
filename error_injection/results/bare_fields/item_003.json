@@ -1,0 +1,13 @@
+{
+  "item_id": "item_003",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "invented",
+      "quote": "No, no tomo nada ahorita.",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

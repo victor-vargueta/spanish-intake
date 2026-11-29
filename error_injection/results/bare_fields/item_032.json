@@ -1,0 +1,25 @@
+{
+  "item_id": "item_032",
+  "findings": [
+    {
+      "field": "chief_complaint",
+      "kind": "dropped",
+      "quote": "creo que es un empacho",
+      "quote_found": true
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "Me cayó pesado después de una comida grande del domingo.",
+      "quote_found": true
+    },
+    {
+      "field": "severity",
+      "kind": "invented",
+      "quote": "Como un cinco, más o menos.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}
