@@ -57,6 +57,18 @@ RULES = {
     
 }
 
+# Post freeze fix 1: noun forms ("tuve un desmayo") that the verb rules above miss. These are checked only after
+# every rule in RULES has failed, and a match is skipped when a negation word is among the 3 words before it,
+# because patients often answer the alarm question with "ningun desmayo" or "no he tenido desmayos".
+NOUN_RULES = {
+    "fainting": [
+        r"\bdesmayos?\b",
+        r"\bperdida del? conocimiento\b",
+    ],
+}
+NEGATION_WORDS = {"no", "ni", "ningun", "ninguna", "nunca", "sin"}
+NEGATION_WINDOW = 3
+
 EMERGENCY_SERVICES = "911"
 CRISIS_LINE = "988"
 EMERGENCY = (
@@ -95,12 +107,25 @@ def strip_accents(message):
     return "".join(kept)
 
 
+def negated_before(cleaned, start, window=NEGATION_WINDOW):
+    """True if one of the last `window` words before position `start` is a negation word.
+    Trace: "no he tenido desmayos", match at "desmayos"; the 3 words before are no, he, tenido; "no" is there, so True."""
+    words_before = re.findall(r"\w+", cleaned[:start])[-window:]
+    return any(word in NEGATION_WORDS for word in words_before)
+
+
 def find_red_flag(message):
     cleaned = strip_accents(message)
     for category, patterns in RULES.items():
         for pattern in patterns:
             if re.search(pattern, cleaned):
                 return category, pattern
+    # Only reached when no original rule fired, so every original result is unchanged.
+    for category, patterns in NOUN_RULES.items():
+        for pattern in patterns:
+            for match in re.finditer(pattern, cleaned):
+                if not negated_before(cleaned, match.start()):
+                    return category, pattern
     return None
 
 
@@ -159,6 +184,24 @@ def run_tests():
         raw = path.read_text(encoding="utf-8")
         check_true("log: second call appends", len(raw.splitlines()) == 2)
         check_true("log: accents kept", "desmayé" in raw)
+
+    # Post freeze fix 1: fainting noun forms with the negation guard.
+    check_true("noun patterns ASCII", all(p.isascii() for ps in NOUN_RULES.values() for p in ps))
+    for message in ("desmayo, solo una vez", "tuve un desmayo", "tuve varios desmayos", "Tuve una pérdida de conocimiento"):
+        hit = find_red_flag(message)
+        check_true("noun fires fainting: " + message, hit is not None and hit[0] == "fainting")
+    for message in ("ningun desmayo", "Ningún desmayo", "no he tenido desmayos", "sin desmayos", "nunca un desmayo",
+                    "sin perdida de conocimiento"):
+        check_true("negated noun does not fire: " + message, find_red_flag(message) is None)
+    hit = find_red_flag("ni desmayos ni falta de aire")
+    check_true("negated noun is not fainting; old breathing rule still fires",
+               hit is not None and hit[0] == "breathing" and hit[1] == "falta de aire")
+    check_true("negation more than 3 words back does not block",
+               find_red_flag("no tuve fiebre pero ayer un desmayo") == ("fainting", r"\bdesmayos?\b"))
+    check_true("second unnegated mention fires", find_red_flag("ningun desmayo hoy, pero ayer tuve un desmayo") is not None)
+    check_true("old verb rule still fires: me desmaye", find_red_flag("me desmayé") == ("fainting", "me desmaye"))
+    check_true("old rule still fires: no puedo respirar", find_red_flag("no puedo respirar") == ("breathing", "no puedo respirar"))
+    check_true("negated_before trace", negated_before("no he tenido desmayos", 13) and not negated_before("tuve un desmayo", 8))
 
     print("ALL OK")
 

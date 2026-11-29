@@ -170,3 +170,31 @@ Frozen at tag `step23a-rules2-frozen`.
 4. Hedged denials become patient_unsure.
 
 **Backup.** `runs\` is gitignored and was copied, without `.env`, to `C:\Users\victo\OneDrive\Desktop\CS301R\spanish-intake-backups\runs_20261129\`. A SHA256 manifest (file, size, hash) is next to it in `spanish-intake-backups\manifest_sha256.csv`, and the copy was verified against the source.
+
+## Post freeze fix 1: fainting noun forms and negation guard
+
+**What changed.** Only `src\redflags.py` changed, in two places:
+- A new `NOUN_RULES` table holds two fainting patterns: the noun "desmayo" or "desmayos", and "perdida de conocimiento" (also "perdida del conocimiento").
+- `find_red_flag` checks `NOUN_RULES` only after every original rule in `RULES` has failed. A noun match is skipped when one of the 3 words before it is no, ni, ningun, ninguna, nunca or sin (after accent stripping).
+
+The guard applies only to the new noun patterns. Every original pattern and its result is unchanged, so "no puedo respirar" still fires breathing. The new tests are added to `run_tests()` in the same file, and all the original tests still pass.
+
+**Why.** In the live run, the patient answered the alarm question with "desmayo, solo una vez" and no red flag fired, because every fainting rule needs a verb with me or se. The red_flags value in that note came from the interviewer model, not from the safety rules. The negation guard is there because patients often answer the same question with the alarm words in the negative ("ningun desmayo", "no he tenido desmayos").
+
+**Guard trace.**
+- "no he tenido desmayos": the noun matches at "desmayos", the 3 words before are no, he and tenido, and "no" is a negation word, so it does not fire.
+- "tuve un desmayo": the words before are tuve and un, so it fires fainting.
+
+**Known effect.** "ni desmayos ni falta de aire" still fires breathing through the original rule "falta de aire". That rule was not changed, so the guard does not reach it.
+
+**Regression result.** The frozen `redflags.py` (tag `code-freeze-2026-11-29`) and the fixed one were run over every patient message in the 7 persona runs and the live run, with no model calls. The only message whose result changed is "desmayo, solo una vez" in the live run, which now fires fainting. No persona message changed.
+
+**What the evaluation results correspond to.** The evaluation results of Steps 19 to 23a correspond to tag `code-freeze-2026-11-29`. This fix is the only code change after the freeze. Tag `post-freeze-fix-1`.
+
+## Live run findings (Nov 29)
+
+- **Red flag gap.** A fainting answer in noun form ("desmayo, solo una vez") did not trigger the safety rules, so the patient saw the normal closing message instead of the emergency message. It is fixed by post freeze fix 1 above.
+- **Wrong evidence quote.** associated_symptoms was marked denied with the quote "no, solamente ahi", which answered the question about whether the pain spreads, not the question about other symptoms. The real answer, "ninguno que yo sienta", was left out. The judge caught both as one invented and one dropped finding.
+- **Severity without a rating.** severity holds "worsening", which answered whether the pain was getting better or worse. No 0 to 10 rating was asked.
+- **Nothing validates evidence quotes.** The schema only checks that a quote is present for each status. No code checks that the quote appears in the transcript or that it answers the question about that field. The read only audit in `quote_audit\` lists the denied and patient_unsure quotes with the question before them, for hand reading.
+- **Future work.** A stroke rule (for example sudden weakness on one side, a drooping face, or trouble speaking) is not in the safety rules and is listed as future work.
