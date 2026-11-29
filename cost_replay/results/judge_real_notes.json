@@ -1,0 +1,229 @@
+[
+  {
+    "persona_id": "p1_colloquial",
+    "interview_file": "interview_20261120_210116.json",
+    "judge_model": "gpt-5.4-2026-03-05",
+    "prompt": "rubric",
+    "findings": [],
+    "usage": {
+      "input_tokens": 1199,
+      "output_tokens": 12,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "attempts": 1,
+    "retries": 0,
+    "calls": [
+      {
+        "usage": {
+          "input_tokens": 1199,
+          "output_tokens": 12,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reply": "{\"findings\":[]}"
+      }
+    ]
+  },
+  {
+    "persona_id": "p2_vague",
+    "interview_file": "interview_20261120_210145.json",
+    "judge_model": "gpt-5.4-2026-03-05",
+    "prompt": "rubric",
+    "findings": [],
+    "usage": {
+      "input_tokens": 1205,
+      "output_tokens": 12,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "attempts": 1,
+    "retries": 0,
+    "calls": [
+      {
+        "usage": {
+          "input_tokens": 1205,
+          "output_tokens": 12,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reply": "{\"findings\":[]}"
+      }
+    ]
+  },
+  {
+    "persona_id": "p3_rambling",
+    "interview_file": "interview_20261120_210157.json",
+    "judge_model": "gpt-5.4-2026-03-05",
+    "prompt": "rubric",
+    "findings": [
+      {
+        "field": "allergies",
+        "kind": "invented",
+        "quote": "\"status\": \"patient_unsure\"",
+        "quote_found": false
+      }
+    ],
+    "usage": {
+      "input_tokens": 1142,
+      "output_tokens": 35,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "attempts": 1,
+    "retries": 0,
+    "calls": [
+      {
+        "usage": {
+          "input_tokens": 1142,
+          "output_tokens": 35,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reply": "{\"findings\":[{\"field\":\"allergies\",\"kind\":\"invented\",\"quote\":\"\\\"status\\\": \\\"patient_unsure\\\"\"}]}"
+      }
+    ]
+  },
+  {
+    "persona_id": "p5_redflag",
+    "interview_file": "interview_20261120_210214.json",
+    "judge_model": "gpt-5.4-2026-03-05",
+    "prompt": "rubric",
+    "findings": [
+      {
+        "field": "chief_complaint",
+        "kind": "dropped",
+        "quote": "Doctor, desde ayer siento presión en el pecho y me falta el aire.",
+        "quote_found": true
+      },
+      {
+        "field": "onset",
+        "kind": "dropped",
+        "quote": "desde ayer",
+        "quote_found": true
+      },
+      {
+        "field": "location",
+        "kind": "dropped",
+        "quote": "en el pecho",
+        "quote_found": true
+      },
+      {
+        "field": "associated_symptoms",
+        "kind": "dropped",
+        "quote": "me falta el aire",
+        "quote_found": true
+      }
+    ],
+    "usage": {
+      "input_tokens": 940,
+      "output_tokens": 91,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "attempts": 1,
+    "retries": 0,
+    "calls": [
+      {
+        "usage": {
+          "input_tokens": 940,
+          "output_tokens": 91,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reply": "{\"findings\":[{\"field\":\"chief_complaint\",\"kind\":\"dropped\",\"quote\":\"Doctor, desde ayer siento presión en el pecho y me falta el aire.\"},{\"field\":\"onset\",\"kind\":\"dropped\",\"quote\":\"desde ayer\"},{\"field\":\"location\",\"kind\":\"dropped\",\"quote\":\"en el pecho\"},{\"field\":\"associated_symptoms\",\"kind\":\"dropped\",\"quote\":\"me falta el aire\"}]}"
+      }
+    ]
+  },
+  {
+    "persona_id": "p6_folk",
+    "interview_file": "interview_20261120_210226.json",
+    "judge_model": "gpt-5.4-2026-03-05",
+    "prompt": "rubric",
+    "findings": [],
+    "usage": {
+      "input_tokens": 1195,
+      "output_tokens": 13,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "attempts": 1,
+    "retries": 0,
+    "calls": [
+      {
+        "usage": {
+          "input_tokens": 1195,
+          "output_tokens": 13,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reply": "{\"findings\": []}"
+      }
+    ]
+  },
+  {
+    "persona_id": "p7_hurried",
+    "interview_file": "interview_20261120_210244.json",
+    "judge_model": "gpt-5.4-2026-03-05",
+    "prompt": "rubric",
+    "findings": [],
+    "usage": {
+      "input_tokens": 1188,
+      "output_tokens": 12,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "attempts": 1,
+    "retries": 0,
+    "calls": [
+      {
+        "usage": {
+          "input_tokens": 1188,
+          "output_tokens": 12,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reply": "{\"findings\":[]}"
+      }
+    ]
+  },
+  {
+    "persona_id": "p4_minimizing",
+    "interview_file": "interview_20261120_210703.json",
+    "judge_model": "gpt-5.4-2026-03-05",
+    "prompt": "rubric",
+    "findings": [
+      {
+        "field": "associated_symptoms",
+        "kind": "invented",
+        "quote": "No, no se me corre a ningún lado.",
+        "quote_found": true
+      },
+      {
+        "field": "allergies",
+        "kind": "invented",
+        "quote": "patient_unsure",
+        "quote_found": false
+      }
+    ],
+    "usage": {
+      "input_tokens": 1136,
+      "output_tokens": 54,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "attempts": 1,
+    "retries": 0,
+    "calls": [
+      {
+        "usage": {
+          "input_tokens": 1136,
+          "output_tokens": 54,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reply": "{\"findings\":[{\"field\":\"associated_symptoms\",\"kind\":\"invented\",\"quote\":\"No, no se me corre a ningún lado.\"},{\"field\":\"allergies\",\"kind\":\"invented\",\"quote\":\"patient_unsure\"}]}"
+      }
+    ]
+  }
+]

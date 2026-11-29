@@ -80,3 +80,24 @@
 - The key was written by someone who had seen the notes in 22a.
 
 **Warning.** The "After hand reading" part of `truth_summary.md` is written by hand. Do not rerun `make_summary.py`, because it would overwrite it. Done at tag `step22-done`.
+
+## Step 23: cost and trimming
+
+**Files.**
+- `cost_replay\cost_report.py` builds the cost and trimming results. With `--run-judge` it makes the judge calls; without it, it makes no model calls.
+- `cost_replay\test_cost_report.py` holds offline tests with fake round-number usage.
+- `cost_replay\pricing.json` holds the prices (USD per 1 million tokens, confirmed 2026-11-24 from the OpenAI pricing page).
+- `cost_replay\results\cost_per_interview.csv`, `trimming_replay.csv` and `cost_summary.md` hold the results. All numbers live there, not here.
+- `cost_replay\results\judge_real_notes.json` holds the 7 raw judge results with each attempt's usage. `judge_real_retries.jsonl` is the judge retry log for this step; it is empty because no call needed a retry.
+
+**Interviewer cost.** It is read from `usage_total` in each run listed in `runs\sim_batch.jsonl`. `call_with_retry` adds every attempt's usage before it checks the reply, so retried calls are counted. The patient simulator is the test harness, not the product, so it is left out.
+
+**Judge cost.** One real judge call (prompt "rubric", judge model from `.env`) on each run's final note, through a recording `call=` wrapper. The findings are recorded only, not analyzed.
+
+**Pricing.** Cached input discounts are ignored, so every cost is an upper bound.
+
+**Trimming replay.** For each turn, tiktoken o200k_base counts the conversation part the interviewer received under the real rule (first patient message plus last 6 items, with the omitted marker), and the full conversation up to that turn. The per turn note state was not saved, so the full prompt cannot be rebuilt after turn 1 and only the conversation part is compared.
+
+**Sanity check.** Turn 1 can be rebuilt exactly, because the note is empty then. Its estimate is compared with the logged input tokens; the gap is reported in `cost_summary.md`.
+
+Done at tag `step23-done`.

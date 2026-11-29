@@ -1,0 +1,8 @@
+persona_id,turns,trimmed_tokens,full_tokens,saved_pct
+p1_colloquial,7,810,1104,26.6
+p2_vague,10,1053,1767,40.4
+p3_rambling,5,643,727,11.6
+p5_redflag,0,0,0,n/a
+p6_folk,6,747,950,21.4
+p7_hurried,7,778,1010,23.0
+p4_minimizing,8,873,1262,30.8

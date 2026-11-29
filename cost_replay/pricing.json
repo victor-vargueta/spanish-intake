@@ -1,0 +1,8 @@
+{
+  "confirmed_on": "2026-11-24",
+  "source": "OpenAI pricing page",
+  "units": "USD per 1 million tokens",
+  "note": "Cached input discounts are ignored, so every cost computed from these prices is an upper bound.",
+  "interviewer": {"model": "gpt-5.4-mini-2026-03-17", "input": 0.75, "output": 4.50},
+  "judge": {"model": "gpt-5.4-2026-03-05", "input": 2.50, "output": 15.00}
+}
