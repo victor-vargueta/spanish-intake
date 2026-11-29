@@ -147,3 +147,26 @@ Return only JSON in this shape: {"findings": [{"field": "chief_complaint", "kind
 - (ii) A bare_fields vs rubric gap counts as real only if it is at least 2 items, because rubric run 1 and run 2 differed on 2 of 33 items.
 
 Frozen at tag `step23a-rules2-frozen`.
+
+## Code freeze
+
+**Date.** 2026-11-29. Tag `code-freeze-2026-11-29`.
+
+**What is frozen.**
+- Everything in `src\`.
+- The judge prompts in `PROMPTS` in `src\judge.py`: rubric, bare and bare_fields.
+- `error_injection\`: the items, the manifest, the skips file and the scripts.
+- The truth scoring key `truth_scoring\truth_terms.json`.
+
+**What is allowed after the freeze.**
+- Bug fixes, each with a note in this file giving the bug and the fix.
+- Report and demo work.
+- A front end, only in a new folder that imports from the frozen code without editing it.
+
+**Accepted design limits.** The four design findings from Step 22 are documented limitations. They are not to be changed, because the Step 21 and Step 22 results depend on the current code:
+1. The red flag early exit leaves chief_complaint, onset and location empty, although the first message had them.
+2. The red flag value keeps only the first matched rule.
+3. No 0 to 10 rating is asked when the patient minimizes.
+4. Hedged denials become patient_unsure.
+
+**Backup.** `runs\` is gitignored and was copied, without `.env`, to `C:\Users\victo\OneDrive\Desktop\CS301R\spanish-intake-backups\runs_20261129\`. A SHA256 manifest (file, size, hash) is next to it in `spanish-intake-backups\manifest_sha256.csv`, and the copy was verified against the source.
