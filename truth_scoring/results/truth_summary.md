@@ -1,6 +1,6 @@
 # Truth scoring summary (by rule)
 
-Each interviewer note field is compared with the persona's hidden truth using the frozen key truth_scoring/truth_terms.json and the rules in NOTES.md. Everything below is by rule: no cell has been read by hand yet.
+Each interviewer note field is compared with the persona's hidden truth using the frozen key truth_scoring/truth_terms.json and the rules in NOTES.md. Everything in the tables below is by rule; the section called After hand reading was written by hand.
 
 Cells: 56 (34 with a stated truth, 22 with a denied or unsure truth). p5_redflag is shown separately because its note only has red_flags filled by design.
 
