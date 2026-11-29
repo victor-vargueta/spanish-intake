@@ -1,6 +1,6 @@
 {
-  "confirmed_on": "2026-11-24",
-  "source": "OpenAI pricing page",
+  "confirmed_on": "2026-11-29",
+  "source": "repo prices (src/judge.py JUDGE_PRICE and the simulator cost rate), checked against the OpenAI pricing page on confirmed_on",
   "units": "USD per 1 million tokens",
   "note": "Cached input discounts are ignored, so every cost computed from these prices is an upper bound.",
   "interviewer": {"model": "gpt-5.4-mini-2026-03-17", "input": 0.75, "output": 4.50},
