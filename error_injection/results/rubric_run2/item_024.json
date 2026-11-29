@@ -1,0 +1,19 @@
+{
+  "item_id": "item_024",
+  "findings": [
+    {
+      "field": "onset",
+      "kind": "invented",
+      "quote": "started a few weeks ago",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "patient_unsure",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

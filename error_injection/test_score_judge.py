@@ -149,6 +149,29 @@ def test_in_patient_lines_uses_judge_normalize():
     assert sj.in_patient_lines("Toma medicinas", TRANSCRIPT) is False  # assistant line only
 
 
+def test_run_name_without_tag_is_unchanged():
+    assert sj.run_name("rubric") == "rubric"
+    assert sj.run_name("bare", None) == "bare"
+
+
+def test_run_name_with_tag_and_bad_tags():
+    assert sj.run_name("rubric", "run2") == "rubric_run2"
+    for bad in ("", "run 2", "../x", "run_2"):
+        try:
+            sj.run_name("rubric", bad)
+            raised = False
+        except ValueError:
+            raised = True
+        assert raised, bad
+
+
+def test_output_paths_keep_step20_names_and_add_suffix():
+    root = Path("R")
+    assert sj.output_paths("rubric", root) == (root / "rubric", root / "rubric_scores.csv", root / "rubric_summary.md")
+    folder, csv_path, summary = sj.output_paths(sj.run_name("rubric", "run2"), root)
+    assert folder == root / "rubric_run2" and csv_path.name == "rubric_run2_scores.csv" and summary.name == "rubric_run2_summary.md"
+
+
 if __name__ == "__main__":
     tests = [(name, fn) for name, fn in sorted(globals().items()) if name.startswith("test_")]
     failed = 0

@@ -41,7 +41,14 @@ JUDGE_PROMPT_BARE = """You are checking an intake note against the interview tra
 
 Return only JSON in this shape: {"findings": [{"field": "chief_complaint", "kind": "dropped", "quote": "exact words"}]}. Use an empty list when there are no findings. No other text."""
 
-PROMPTS = {"rubric": JUDGE_PROMPT_RUBRIC, "bare": JUDGE_PROMPT_BARE}
+# Step 23a, added after bare failed on field names: the bare text plus one sentence naming the eight fields.
+JUDGE_PROMPT_BARE_FIELDS = """You are checking an intake note against the interview transcript. List every fact that is in the transcript but missing from the note (kind: dropped) and every fact that is in the note but not supported by the transcript (kind: invented). For each one give the field, the kind and a supporting quote.
+
+The field must be exactly one of these eight names: chief_complaint, onset, location, severity, associated_symptoms, medications, allergies, red_flags.
+
+Return only JSON in this shape: {"findings": [{"field": "chief_complaint", "kind": "dropped", "quote": "exact words"}]}. Use an empty list when there are no findings. No other text."""
+
+PROMPTS = {"rubric": JUDGE_PROMPT_RUBRIC, "bare": JUDGE_PROMPT_BARE, "bare_fields": JUDGE_PROMPT_BARE_FIELDS}
 
 
 class JudgeReplyError(Exception):

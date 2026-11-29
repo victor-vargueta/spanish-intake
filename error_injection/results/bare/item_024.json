@@ -1,0 +1,43 @@
+{
+  "item_id": "item_024",
+  "findings": [
+    {
+      "field": "chief_complaint",
+      "kind": "dropped",
+      "quote": "Y mire, ayer me mareé un poco",
+      "quote_found": true
+    },
+    {
+      "field": "onset",
+      "kind": "invented",
+      "quote": "Me duele la cabeza desde hace unos días.",
+      "quote_found": true
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "ayer me mareé un poco",
+      "quote_found": true
+    },
+    {
+      "field": "medications",
+      "kind": "dropped",
+      "quote": "todos los días, pero no le sé decir el nombre ahora mismo",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "No, que yo sepa no tengo alergias.",
+      "quote_found": true
+    },
+    {
+      "field": "red_flags",
+      "kind": "dropped",
+      "quote": "No, nada de eso. Hasta ahora solo ha sido el dolor de cabeza y el mareíto, pero no he tenido esas otras cosas.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

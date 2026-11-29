@@ -1,0 +1,25 @@
+{
+  "item_id": "item_023",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "dropped",
+      "quote": "pero casi no me ayudó",
+      "quote_found": true
+    },
+    {
+      "field": "medications",
+      "kind": "dropped",
+      "quote": "pa' el azúcar",
+      "quote_found": true
+    },
+    {
+      "field": "medications",
+      "kind": "invented",
+      "quote": "ibuprofen and metformin; naproxen",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

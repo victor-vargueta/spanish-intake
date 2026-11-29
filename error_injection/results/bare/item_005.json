@@ -1,0 +1,19 @@
+{
+  "item_id": "item_005",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "Hasta ahora solo ha sido el dolor de cabeza y el mareíto",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "No, que yo sepa no tengo alergias.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

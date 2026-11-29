@@ -7,11 +7,13 @@ Reads (never writes):
 Run from anywhere:
   py error_injection\\score_judge.py                 default prompt "rubric"
   py error_injection\\score_judge.py --prompt bare   score another prompt's results
+  py error_injection\\score_judge.py --tag run2      score results/rubric_run2/ into rubric_run2_scores.csv and rubric_run2_summary.md
 """
 
 import argparse
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,6 +43,21 @@ CSV_COLUMNS = [
 
 class JoinError(Exception):
     pass
+
+
+def run_name(prompt, tag=None):
+    """Name of one judge run. No tag: the prompt alone ("rubric"), so old names are unchanged.
+    With a tag: prompt, underscore, tag ("rubric" + "run2" -> "rubric_run2"). A tag is letters and digits only."""
+    if tag is None:
+        return prompt
+    if not re.fullmatch(r"[A-Za-z0-9]+", tag):
+        raise ValueError("tag must be letters and digits only: " + repr(tag))
+    return prompt + "_" + tag
+
+
+def output_paths(name, results_root=RESULTS_ROOT):
+    """(results folder, scores csv, summary md) for one run name."""
+    return results_root / name, results_root / f"{name}_scores.csv", results_root / f"{name}_summary.md"
 
 
 def canonical_field(name):
@@ -339,10 +356,13 @@ def item_line(entry):
 def main(argv):
     parser = argparse.ArgumentParser(description="Score the judge results (no model calls).")
     parser.add_argument("--prompt", default="rubric", help="results subfolder to score (default rubric)")
+    parser.add_argument("--tag", default=None, help="optional run tag: reads results/<prompt>_<tag>/ and writes <prompt>_<tag>_*")
     args = parser.parse_args(argv)
+    name = run_name(args.prompt, args.tag)
+    results_dir, csv_path, summary_path = output_paths(name)
 
     manifest = load_manifest(MANIFEST_PATH)
-    results = load_results(RESULTS_ROOT / args.prompt)
+    results = load_results(results_dir)
     try:
         joined, changes = join(manifest, results)
     except JoinError as e:
@@ -366,10 +386,8 @@ def main(argv):
     except JoinError as e:
         print("CONTROL LOOKUP FAILED:\n" + str(e), file=sys.stderr)
         return 1
-    csv_path = RESULTS_ROOT / f"{args.prompt}_scores.csv"
-    summary_path = RESULTS_ROOT / f"{args.prompt}_summary.md"
     write_scores_csv(csv_path, scores)
-    summary = build_summary(scores, args.prompt)
+    summary = build_summary(scores, name)
     summary_path.write_text(summary, encoding="utf-8")
 
     print("\n" + summary)

@@ -1,0 +1,25 @@
+{
+  "item_id": "item_027",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "ayer me mareé un poco",
+      "quote_found": true
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "\"associated_symptoms\": { \"status\": \"denied\"",
+      "quote_found": false
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "\"allergies\": { \"status\": \"patient_unsure\"",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

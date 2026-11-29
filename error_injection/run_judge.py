@@ -15,6 +15,7 @@ Run from the repo root:
   py error_injection\run_judge.py --limit 3        smoke test: judge the first 3 items not done yet
   py error_injection\run_judge.py                  every remaining item
   py error_injection\run_judge.py --prompt rubric  choose the judge prompt (default rubric)
+  py error_injection\run_judge.py --tag run2       write to results/rubric_run2/ instead, so an earlier run is kept
 """
 
 import argparse
@@ -28,6 +29,7 @@ sys.path.insert(0, os.path.join(REPO, "src"))
 
 from schema import IntakeNote  # noqa: E402
 from judge import judge_note, check_models_differ, JudgeFailed, PROMPTS  # noqa: E402  (Step 18 judge, reused as is)
+from score_judge import run_name  # noqa: E402  (one naming rule for both scripts)
 
 ITEMS_DIR = os.path.join(HERE, "items")
 RESULTS_ROOT = os.path.join(HERE, "results")
@@ -60,7 +62,9 @@ def main(argv):
     parser = argparse.ArgumentParser(description="Run the judge on the frozen Step 19 items.")
     parser.add_argument("--limit", type=int, default=None, help="judge at most N items that are not done yet")
     parser.add_argument("--prompt", default="rubric", choices=sorted(PROMPTS), help="judge prompt name")
+    parser.add_argument("--tag", default=None, help="optional run tag: results go to results/<prompt>_<tag>/")
     args = parser.parse_args(argv)
+    name = run_name(args.prompt, args.tag)
 
     # Load .env lazily (same as judge.py does), then make sure judge and interviewer models differ.
     from dotenv import load_dotenv
@@ -68,7 +72,7 @@ def main(argv):
     judge_model = os.environ.get("JUDGE_MODEL")
     check_models_differ(judge_model, os.environ.get("INTERVIEWER_MODEL"))
 
-    results_dir = os.path.join(RESULTS_ROOT, args.prompt)
+    results_dir = os.path.join(RESULTS_ROOT, name)
     os.makedirs(results_dir, exist_ok=True)
 
     item_files = sorted(name for name in os.listdir(ITEMS_DIR) if name.endswith(".json"))
@@ -88,7 +92,7 @@ def main(argv):
         except JudgeFailed as e:
             # No valid judge output after 3 attempts: save no result file (a later run will retry it),
             # but still record the usage so spending is never lost.
-            append_usage({"item_id": item_id, "prompt": args.prompt, "judge_model": judge_model,
+            append_usage({"item_id": item_id, "prompt": args.prompt, "tag": args.tag, "judge_model": judge_model,
                           "usage": e.usage, "est_cost_usd": None, "failed": True})
             failed.append(item_id)
             print(item_id, "FAILED: no valid judge reply after 3 attempts")
@@ -100,7 +104,7 @@ def main(argv):
             "attempts": result["attempts"],
             "retries": result["retries"],
         })
-        append_usage({"item_id": item_id, "prompt": args.prompt, "judge_model": judge_model,
+        append_usage({"item_id": item_id, "prompt": args.prompt, "tag": args.tag, "judge_model": judge_model,
                       "usage": result["usage"], "est_cost_usd": result["est_cost_usd"], "failed": False})
         print(item_id, "findings: %d, attempts: %d" % (len(result["findings"]), result["attempts"]))
 

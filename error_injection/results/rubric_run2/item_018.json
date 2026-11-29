@@ -1,0 +1,19 @@
+{
+  "item_id": "item_018",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "\"status\": \"denied\"",
+      "quote_found": false
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "Sí, me suena la panza y también traigo ganas de ir al baño, pero no puedo sacar nada.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

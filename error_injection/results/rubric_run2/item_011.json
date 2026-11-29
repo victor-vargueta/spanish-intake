@@ -1,0 +1,19 @@
+{
+  "item_id": "item_011",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "invented",
+      "quote": "\"value\": \"yes\"",
+      "quote_found": false
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "\"status\": \"patient_unsure\"",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

@@ -1,0 +1,19 @@
+{
+  "item_id": "item_028",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "invented",
+      "quote": "\"status\": \"denied\"",
+      "quote_found": false
+    },
+    {
+      "field": "medications",
+      "kind": "dropped",
+      "quote": "Sí, me tomé ibuprofeno pa' el dolor de cabeza, pero casi no me ayudó. Ah, y metformina pa' el azúcar.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

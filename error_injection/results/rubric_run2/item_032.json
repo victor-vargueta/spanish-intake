@@ -1,0 +1,13 @@
+{
+  "item_id": "item_032",
+  "findings": [
+    {
+      "field": "severity",
+      "kind": "invented",
+      "quote": "7 out of 10",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

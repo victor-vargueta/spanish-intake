@@ -1,0 +1,25 @@
+{
+  "item_id": "item_007",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "Me cayó pesado después de una comida grande del domingo.",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "dropped",
+      "quote": "las sulfas me sacan ronchas",
+      "quote_found": true
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "nausea and loss of appetite; no fever; vomiting",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

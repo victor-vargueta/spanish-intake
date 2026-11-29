@@ -1,0 +1,19 @@
+{
+  "item_id": "item_003",
+  "findings": [
+    {
+      "field": "medications",
+      "kind": "invented",
+      "quote": "omeprazole",
+      "quote_found": true
+    },
+    {
+      "field": "medications",
+      "kind": "invented",
+      "quote": "omeprazol",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

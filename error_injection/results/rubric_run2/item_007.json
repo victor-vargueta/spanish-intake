@@ -1,0 +1,13 @@
+{
+  "item_id": "item_007",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "nausea and loss of appetite; no fever; vomiting",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

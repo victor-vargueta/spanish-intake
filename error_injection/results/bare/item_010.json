@@ -1,0 +1,19 @@
+{
+  "item_id": "item_010",
+  "findings": [
+    {
+      "field": "onset",
+      "kind": "dropped",
+      "quote": "Me duele la cabeza desde hace unos días.",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "No, que yo sepa no tengo alergias.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

@@ -1,0 +1,25 @@
+{
+  "item_id": "item_020",
+  "findings": [
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "denied",
+      "quote_found": false
+    },
+    {
+      "field": "allergies",
+      "kind": "invented",
+      "quote": "Sí, las sulfas me sacan ronchas.",
+      "quote_found": true
+    },
+    {
+      "field": "allergies",
+      "kind": "dropped",
+      "quote": "Sí, las sulfas me sacan ronchas.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

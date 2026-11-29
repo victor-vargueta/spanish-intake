@@ -1,0 +1,13 @@
+{
+  "item_id": "item_004",
+  "findings": [
+    {
+      "field": "allergies",
+      "kind": "dropped",
+      "quote": "No, no soy alérgico a nada.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

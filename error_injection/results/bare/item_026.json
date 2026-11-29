@@ -1,0 +1,13 @@
+{
+  "item_id": "item_026",
+  "findings": [
+    {
+      "field": "onset",
+      "kind": "invented",
+      "quote": "Desde la semana pasada, ya me trae bien molesto.",
+      "quote_found": false
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

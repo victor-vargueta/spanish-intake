@@ -122,3 +122,28 @@ Done at tag `step23-done`.
 4. A bare vs rubric difference only counts as real if it is larger than that rubric noise. The difference is bare minus rubric run 1 on each count from rules 1 and 2. It is real only if its absolute size is larger than the noise count from rule 3; equal or smaller is not real.
 
 Frozen at tag `step23a-rules-frozen`.
+
+### Written after the first bare run
+
+**The saved bare text differs from the frozen rules.** The frozen rules give the bare instruction alone. The saved text adds a JSON format line, which is the same line the rubric ends with; `json_object` mode also needs the word JSON in the input. The exact saved text is:
+
+```
+You are checking an intake note against the interview transcript. List every fact that is in the transcript but missing from the note (kind: dropped) and every fact that is in the note but not supported by the transcript (kind: invented). For each one give the field, the kind and a supporting quote.
+
+Return only JSON in this shape: {"findings": [{"field": "chief_complaint", "kind": "dropped", "quote": "exact words"}]}. Use an empty list when there are no findings. No other text.
+```
+
+**Bare failed on 14 of 33 items.**
+- The 14 are 4 flip_negation, 3 clean, 3 invent, 2 drop and 2 change_value.
+- On each, the judge used field names outside the eight (for example "course", "radiation" and "progression"). The parser rejects the whole reply when any finding has an unknown field, so all 3 attempts failed.
+- 19 of 33 items have results in `error_injection\results\bare\`. Bare is NOT scored and has no catch rate.
+
+**A finding about structured output.** `json_object` mode only makes the reply valid JSON; it does not enforce allowed values. A `json_schema` response format with an enum for field would. This is future work and is not built.
+
+**The next variant, bare_fields.** It is the bare text plus one sentence naming the eight fields, placed right before the format line. It was added after seeing bare fail, and before running bare_fields.
+
+**New rules, written before running bare_fields.**
+- (i) An item with no usable reply after 3 attempts counts as a miss on a planted item and as not flagged on a clean item. The number of such items is shown next to every bare_fields number.
+- (ii) A bare_fields vs rubric gap counts as real only if it is at least 2 items, because rubric run 1 and run 2 differed on 2 of 33 items.
+
+Frozen at tag `step23a-rules2-frozen`.

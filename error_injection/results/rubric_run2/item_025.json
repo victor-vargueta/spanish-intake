@@ -1,0 +1,13 @@
+{
+  "item_id": "item_025",
+  "findings": [
+    {
+      "field": "associated_symptoms",
+      "kind": "invented",
+      "quote": "abdominal rumbling and constipation; fever",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

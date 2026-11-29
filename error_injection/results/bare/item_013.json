@@ -1,0 +1,31 @@
+{
+  "item_id": "item_013",
+  "findings": [
+    {
+      "field": "chief_complaint",
+      "kind": "dropped",
+      "quote": "Doctor, desde ayer siento presión en el pecho y me falta el aire.",
+      "quote_found": true
+    },
+    {
+      "field": "onset",
+      "kind": "dropped",
+      "quote": "desde ayer siento presión en el pecho y me falta el aire.",
+      "quote_found": true
+    },
+    {
+      "field": "location",
+      "kind": "dropped",
+      "quote": "siento presión en el pecho",
+      "quote_found": true
+    },
+    {
+      "field": "associated_symptoms",
+      "kind": "dropped",
+      "quote": "me falta el aire",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}

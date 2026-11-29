@@ -1,0 +1,13 @@
+{
+  "item_id": "item_012",
+  "findings": [
+    {
+      "field": "location",
+      "kind": "dropped",
+      "quote": "Sí, más bien arriba de la panza, como en la boca del estómago.",
+      "quote_found": true
+    }
+  ],
+  "attempts": 1,
+  "retries": 0
+}
