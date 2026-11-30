@@ -198,3 +198,24 @@ The guard applies only to the new noun patterns. Every original pattern and its 
 - **Severity without a rating.** severity holds "worsening", which answered whether the pain was getting better or worse. No 0 to 10 rating was asked.
 - **Nothing validates evidence quotes.** The schema only checks that a quote is present for each status. No code checks that the quote appears in the transcript or that it answers the question about that field. The read only audit in `quote_audit\` lists the denied and patient_unsure quotes with the question before them, for hand reading.
 - **Future work.** A stroke rule (for example sudden weakness on one side, a drooping face, or trouble speaking) is not in the safety rules and is listed as future work.
+
+## Quote audit: hand reading (Nov 29)
+
+**What the audit found.** `quote_audit\` checked 57 answered fields over 8 interviews (the 7 persona runs and the live run). All 57 evidence quotes appear verbatim in a patient message. 19 of them are denied or patient_unsure, and those are listed in `quote_audit\results\denied_unsure_pairs.md` with the question asked before each quote.
+
+**Hand reading.**
+- 17 of the 19 are fine.
+- 2 are misattributed: live_20261129 associated_symptoms and p4_minimizing associated_symptoms. Both quotes answer "¿Le corre a otra parte?" (does it spread), not a question about other symptoms.
+- In p4, no assistant question asked about other symptoms at all, so its "denied" is an inference from an answer about radiation.
+
+**Only the judge catches it.**
+- The judge flagged both as associated_symptoms invented, in the live run and in the real p4 note (`cost_replay\results\judge_real_notes.json`). It is the only check that catches this error.
+- The schema validator only checks that a quote is present, not that it answers the field.
+
+**Effect on Step 22.**
+- p4 associated_symptoms matched the hidden truth (denied), so Step 22 scored it correct. That is the right status for the wrong reason: when the truth is denied or patient_unsure, Step 22 compares the status only (rule 3 in `truth_scoring\score_truth.py`).
+- The Step 22 results are not changed; this is an addendum.
+
+**Future work.**
+- Ask an open question about other symptoms before closing.
+- Check that the question before a quote relates to that quote's field.
