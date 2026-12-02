@@ -24,9 +24,9 @@ A patient describes their symptoms in everyday, colloquial Spanish. The agent as
 
 Counts only. These results come from the code at tag `code-freeze-2026-11-29`. The only later code change is the fainting fix at tag `post-freeze-fix-1`. File paths for each result are listed in `RESULTS_INDEX.md`.
 
-- **Judge on planted errors.** On 33 notes (26 with one planted error, 7 untouched), the rubric judge prompt caught 26 of 26 planted errors on the right field and kind, and flagged 3 of the 7 untouched notes. The judge finds planted errors reliably, but it also flags some notes that have nothing wrong.
+- **Judge on planted errors.** On 33 notes (26 with one planted error, 7 I had not damaged), the rubric judge prompt caught 26 of 26 planted errors on the right field and kind. It also flagged 3 of the 7 undamaged notes with 7 findings in total. Reading those 7 findings against the hidden patient truth, 6 pointed at a real gap in the note and 1 was weak.
 - **Interviewer notes against hidden patient truth.** Across 7 simulated patients and 56 fields: 42 correct, 7 left blank on purpose because a red flag ended the interview early, and 7 sent to hand review, which found 2 real misses. Most fields came out right; the blanks are the expected cost of stopping at a red flag.
-- **Judge prompt variants.** A shorter judge prompt that names the eight fields caught 25 of 26. A version that did not name the fields broke the output format on 14 of 33 notes. Naming the eight fields in the prompt is what keeps the judge output usable.
+- **Judge prompt variants.** A shorter judge prompt that names the eight fields caught 25 of 26 and was run once. A version that did not name the fields broke the output format on 14 of 33 notes. In this test, naming the eight fields is what kept the judge output usable.
 
 ## Limitations
 
