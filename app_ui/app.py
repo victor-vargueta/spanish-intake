@@ -41,7 +41,8 @@ HEADER = "This tool does not diagnose. A clinician reviews every note."
 REPLAY_CAPTION = ("Replay: the note at each turn is rebuilt from the final note by finding the first patient message "
                   "that supports each quote. The real note state per turn was not saved.")
 NO_KEY_TEXT = "Could not reach the model. Check that .env has the API key and model names and that the network is up."
-MD_SPECIAL = "\\`*_[]<>#|~$"
+JUDGE_CAPTION = "The judge compares the note with what the patient said aloud. It cannot see facts the patient never said."
+MD_SPECIAL ="\\`*_[]<>#|~$"
 
 
 def escape_md(text):
@@ -63,9 +64,10 @@ def load_record(path):
 # Drawing
 
 def render_chat(items):
-    for item in items:
-        with st.chat_message("assistant" if item["role"] == "assistant" else "user"):
-            st.markdown(escape_md(item["text"]))
+    with st.container(height=520):
+        for item in items:
+            with st.chat_message("assistant" if item["role"] == "assistant" else "user"):
+                st.markdown(escape_md(item["text"]))
 
 
 def render_field(name, finding, changed, not_located=False):
@@ -136,10 +138,12 @@ def judge_section(transcript, note, source, enabled):
         return
     if not result["ok"]:
         st.warning(result["message"])
-    elif not result["findings"]:
-        st.success("The judge found no problems in this note.")
     else:
-        st.table(result["findings"])
+        if not result["findings"]:
+            st.success("The judge found no problems in this note.")
+        else:
+            st.table(result["findings"])
+        st.caption(JUDGE_CAPTION)
 
 
 # Live mode
