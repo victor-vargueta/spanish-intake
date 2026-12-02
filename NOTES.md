@@ -219,3 +219,32 @@ The guard applies only to the new noun patterns. Every original pattern and its 
 **Future work.**
 - Ask an open question about other symptoms before closing.
 - Check that the question before a quote relates to that quote's field.
+
+## Step 23b: Streamlit front end in app_ui (Dec 1)
+
+**What app_ui does.** `app_ui\app.py` is a Streamlit page with the header "This tool does not diagnose. A clinician reviews every note." The Spanish chat is on the left and the 8 field note is on the right, in schema order, with the field name, a status label, the English value and the Spanish evidence quote in italics. A field that changed this turn is shown in a blue info box marked "NEW THIS TURN". Nothing in src\, error_injection\, truth_scoring\, cost_replay\, quote_audit\ or data\ was edited; app_ui puts `src\` on sys.path and imports the frozen code. Streamlit 1.68.0 was installed into the venv and added to requirements.txt.
+
+**Two modes (sidebar switch).**
+- Replay (the default): pick one of the 7 personas from `runs\sim_batch.jsonl` and press "Next turn". No key, no network, zero model calls. The frozen `find_red_flag` runs on each patient turn, so p5 shows the escalation banner at turn 1 and stops there.
+- Live: one call to the frozen `call_with_retry` per submitted answer, with the same order as the frozen loop in `src\run_interview.py`: quit word, then the red flag check, then the model, then the fallback question, then the end checks. A red flag hit shows the frozen MESSAGES text in a red banner, is logged with the frozen `log_red_flag` to `runs\redflags.jsonl`, and ends the interview. Because the current `src\redflags.py` is imported, post freeze fix 1 applies.
+
+**Replay caveat.** The note at each turn is rebuilt from the final note: each field appears at the first patient message that contains its evidence quote (accents stripped, lowercase). The real note state per turn was not saved, so Replay shows when the evidence appeared, not when the model wrote the field. For all 7 personas every quote was located exactly.
+
+**Judge button.** "Check note with judge" makes one `judge_note` call with prompt_name="rubric" on the persona's final note (Replay) or the finished note (Live, enabled only after the interview ends). Findings are shown as field, kind and quote; quote_found is not shown. Results and judge retries go to `runs\ui_judge_log.jsonl` only; no frozen results file is written.
+
+**Damaged version.** The Replay checkbox "Load damaged version (item_004)" loads `error_injection\items\item_004.json` read only (p7 with the allergies field dropped), so the judge button can show the dropped allergy. It was small enough to include.
+
+**Tests.** `py app_ui\test_ui_helpers.py`: 12 helper tests and 5 AppTest checks (Replay p7, Replay p5 banner, the damaged item, Live red flag, Live with no model), 17 passed, offline. The AppTest checks replace the OpenAI client with a stub that raises, so no request can leave the machine. All existing offline test files and src self tests still pass.
+
+**Not done in this step.** Live mode and the judge button were not run against the real model, because this step makes no model calls. Nothing from the spec was skipped.
+
+**Choices made during the build, not in the spec.**
+- Replay is the default mode, so the page opens with no key needed.
+- `src\` itself is put on sys.path, not the repo root, because the src modules import each other by bare name.
+- Extra pure helpers in ui_helpers.py: `transcript_until`, `first_red_flag_turn`, `changed_fields`, `patient_texts`. In Live mode a field is marked NEW THIS TURN when its finding differs from the previous turn.
+- `first_supported_turn` returns two things: the field to turn map and the set of fields whose quote was not located.
+- Live mode does not save an `interview_<timestamp>.json` file; the transcript and note are kept in the judge log line when the judge button is used.
+- If the key or network is missing in Live mode, the patient message is not kept, so it can be sent again. The frozen loop has no such path because it would stop with an error.
+- Replay does not write to `runs\redflags.jsonl`; only Live mode logs hits.
+- The judge button uses the same check as `judge.py` that JUDGE_MODEL and INTERVIEWER_MODEL are both set and differ.
+- The AppTest checks live in `test_ui_helpers.py`, not in a separate file, so they can be rerun.
