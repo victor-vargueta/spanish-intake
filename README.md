@@ -1,6 +1,6 @@
 # Spanish Health Intake Interviewer (spanish-intake)
 
-A schema-driven agent that interviews patients in colloquial Spanish and writes a structured SOAP-style note, with a red flag safety layer and an LLM judge that checks the note against the transcript. CS 301R final project.
+A schema-driven agent that interviews patients in colloquial Spanish and writes a structured SOAP-style note, with a red flag safety layer and an LLM judge that checks the note against the transcript.
 
 ## What it does
 
